@@ -2548,21 +2548,44 @@
 }
 
 .team-intro {
-  padding: 48px 24px 24px;
+  padding: 0;
 }
 
 .team-intro .section-inner {
   max-width: 880px;
   margin: 0 auto;
+  padding-top: 96px;
+  padding-bottom: 0;
+  padding-left: clamp(40px, 6vw, 72px);
+  padding-right: clamp(40px, 6vw, 72px);
+}
+
+.team-intro .section-lead {
+  margin-bottom: 0;
 }
 
 .team-grid-section {
-  padding: 24px 24px 64px;
+  padding: 0;
 }
 
 .team-grid-section .section-inner {
   max-width: 1160px;
   margin: 0 auto;
+  padding-top: 44px;
+  padding-bottom: 0;
+  padding-left: clamp(40px, 6vw, 72px);
+  padding-right: clamp(40px, 6vw, 72px);
+}
+
+.team-grid-section + .about-section .section-inner {
+  padding-top: 44px;
+  padding-bottom: 104px;
+  padding-left: clamp(40px, 6vw, 72px);
+  padding-right: clamp(40px, 6vw, 72px);
+}
+
+.team-grid-section + .about-section .cta-block {
+  margin-top: 0;
 }
 
 .team-grid {
@@ -2627,11 +2650,32 @@
 
 @media (max-width: 768px) {
   .team-intro {
-    padding: 36px 20px 16px;
+    padding: 0;
+  }
+
+  .team-intro .section-inner {
+    padding-top: 40px;
+    padding-bottom: 0;
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
   .team-grid-section {
-    padding: 16px 20px 48px;
+    padding: 0;
+  }
+
+  .team-grid-section .section-inner {
+    padding-top: 32px;
+    padding-bottom: 0;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .team-grid-section + .about-section .section-inner {
+    padding-top: 32px;
+    padding-bottom: 48px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
   .team-grid {
