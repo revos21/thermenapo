@@ -3688,6 +3688,18 @@
       font-size: clamp(2rem, 5.8vw, 2.6rem);
     }
 
+  .about-page > .about-section:last-of-type .section-inner {
+    padding-bottom: 40px;
+  }
+
+  .about-page > .about-section:last-of-type > .section-inner > .section-lead {
+    margin-bottom: 20px;
+  }
+
+  .about-page > .about-section:last-of-type .cta-block {
+    margin-top: 24px;
+  }
+
     .quick-info.utility-ribbon {
       margin-top: -40px;
       padding: 42px 20px 56px;
@@ -3869,6 +3881,7 @@
     .quick-info { padding: 32px 16px 0; padding-bottom: 120px; }
     .quick-info::after { height: 120px; }
     .section-inner { padding: 32px 16px 40px; }
+    .about-page > .about-section:last-of-type .section-inner { padding-bottom: 32px; }
     .section-title { font-size: 1.375rem; }
     .hero { min-height: 70vh; min-height: 70dvh; padding: 24px 16px 48px; }
     .hero-title { font-size: 1.5rem; }
