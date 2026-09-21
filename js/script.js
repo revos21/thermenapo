@@ -348,3 +348,73 @@
       });
   });
 })();
+
+(function () {
+  var modal = document.querySelector('[data-promo-modal]');
+  if (!modal) return;
+
+  // Show only through 31 Dec 2026 (local time, inclusive)
+  var promoEnd = new Date(2026, 11, 31, 23, 59, 59, 999);
+  if (Date.now() > promoEnd.getTime()) return;
+
+  var key = modal.getAttribute('data-promo-key') || 'promo-modal';
+  var dialog = modal.querySelector('.promo-modal-dialog');
+  var dismissEls = modal.querySelectorAll('[data-promo-dismiss]');
+  var lastFocus = null;
+
+  function wasDismissed() {
+    try {
+      return window.localStorage.getItem(key) === '1';
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function rememberDismiss() {
+    try {
+      window.localStorage.setItem(key, '1');
+    } catch (err) {
+      /* ignore quota / private mode */
+    }
+  }
+
+  function openPromo() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('is-promo-open');
+    window.setTimeout(function () {
+      if (dialog) dialog.focus();
+    }, 0);
+  }
+
+  function closePromo() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('is-promo-open');
+    rememberDismiss();
+    if (lastFocus && typeof lastFocus.focus === 'function') {
+      lastFocus.focus();
+    }
+    lastFocus = null;
+  }
+
+  if (wasDismissed()) return;
+
+  openPromo();
+
+  dismissEls.forEach(function (el) {
+    el.addEventListener('click', function (event) {
+      var isNavLink = el.tagName === 'A' && el.getAttribute('href');
+      if (!isNavLink) {
+        event.preventDefault();
+      }
+      closePromo();
+    });
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !modal.hidden) {
+      closePromo();
+    }
+  });
+})();

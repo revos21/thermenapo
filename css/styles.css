@@ -5356,3 +5356,140 @@
       opacity: 0.15;
     }
   }
+
+  /* ---------- Promo modal (homepage campaign) ---------- */
+  .promo-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(20px, env(safe-area-inset-top, 0px)) 20px max(20px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .promo-modal[hidden] {
+    display: none !important;
+  }
+
+  .promo-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(44, 40, 37, 0.48);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .promo-modal-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 440px);
+    max-height: min(90vh, 640px);
+    overflow: auto;
+    padding: 32px 28px 28px;
+    background: linear-gradient(145deg, #f8f3eb 0%, #fffdf9 100%);
+    border: 1px solid var(--border-warm);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 60px rgba(25, 22, 18, 0.18);
+    outline: none;
+  }
+
+  .promo-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+  }
+
+  .promo-modal-close:hover {
+    background: rgba(var(--primary-rgb), 0.08);
+    color: var(--text);
+  }
+
+  .promo-modal-close:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .promo-modal-label {
+    display: inline-flex;
+    margin: 0 0 12px;
+    padding: 6px 12px;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--primary-dark);
+    background: rgba(var(--primary-rgb), 0.1);
+    border: 1px solid rgba(var(--primary-rgb), 0.16);
+    border-radius: 999px;
+  }
+
+  .promo-modal-title {
+    margin: 0 0 12px;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.45rem, 3.5vw, 1.75rem);
+    line-height: 1.2;
+    color: var(--text);
+    padding-right: 28px;
+  }
+
+  .promo-modal-text {
+    margin: 0 0 24px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    font-size: 1rem;
+  }
+
+  .promo-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .promo-modal-actions .btn {
+    min-height: 44px;
+  }
+
+  body.is-promo-open {
+    overflow: hidden;
+  }
+
+  @media (max-width: 480px) {
+    .promo-modal {
+      padding: 16px;
+      align-items: flex-end;
+    }
+
+    .promo-modal-dialog {
+      width: 100%;
+      padding: 28px 20px 22px;
+      border-radius: 20px 20px 16px 16px;
+    }
+
+    .promo-modal-actions {
+      flex-direction: column;
+    }
+
+    .promo-modal-actions .btn {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .promo-modal,
+    .promo-modal-dialog,
+    .promo-modal-backdrop {
+      transition: none !important;
+    }
+  }
