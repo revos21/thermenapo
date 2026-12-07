@@ -6006,3 +6006,74 @@
     word-break: break-all;
   }
 }
+
+/* ------------------------------------------------------------------
+   FAQ (Start, Leistungen) und Hinweis „Fachlich geprüft“
+   ------------------------------------------------------------------ */
+.faq-section {
+  padding: 72px 24px 80px;
+  background: var(--bg);
+  border-top: 0;
+}
+
+/* weicher Übergang aus dem warmen „Vertrauen“-Verlauf darüber */
+.faq-section.faq-home {
+  background: linear-gradient(180deg, var(--accent-warm-soft) 0%, var(--bg) 180px);
+}
+
+/* Leistungen: schließt farblich an die botanischen Abschnitte davor und danach an (#f6f2eb) */
+.faq-section.faq-services {
+  background: linear-gradient(180deg, #f6f2eb 0%, #fbf8f3 160px, #fbf8f3 calc(100% - 160px), #f6f2eb 100%);
+}
+
+.faq-section .section-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.faq-section .section-lead {
+  margin-bottom: 28px;
+}
+
+.faq-section .section-lead a,
+.faq-section .accordion-item p a {
+  color: var(--primary-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.faq-section .accordion-item summary {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.faq-section .accordion-item summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}
+
+.review-note {
+  margin: 28px auto 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .faq-section {
+    padding: 52px 18px 60px;
+  }
+
+  .faq-section .accordion-item summary {
+    padding: 16px 18px;
+  }
+
+  .faq-section .accordion-item p {
+    padding: 0 18px 16px;
+  }
+}
