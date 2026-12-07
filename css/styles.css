@@ -5784,3 +5784,225 @@
     margin-top: -12px;
     margin-bottom: 28px;
   }
+
+  /* Footer: „Cookie-Einstellungen“ als Button im Link-Stil */
+  .footer-links {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .footer-links .footer-link-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    transition: color var(--transition);
+  }
+
+  .footer-links .footer-link-btn:hover {
+    color: #fff;
+  }
+
+  .footer-links a:focus-visible,
+  .footer-links .footer-link-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ------------------------------------------------------------------
+     Consent-Banner (CookieConsent v3) im Look der Website.
+     Akzeptieren und Ablehnen sind bewusst gleichwertig gestaltet.
+     ------------------------------------------------------------------ */
+  #cc-main {
+    --cc-font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    --cc-modal-border-radius: var(--radius-lg);
+    --cc-btn-border-radius: 10px;
+    --cc-modal-margin: 1rem;
+    --cc-z-index: 2147483000;
+    --cc-bg: var(--surface);
+    --cc-primary-color: var(--text);
+    --cc-secondary-color: var(--text-muted);
+    --cc-link-color: var(--primary-dark);
+    --cc-btn-primary-bg: var(--primary);
+    --cc-btn-primary-color: #fff;
+    --cc-btn-primary-border-color: var(--primary);
+    --cc-btn-primary-hover-bg: var(--primary-dark);
+    --cc-btn-primary-hover-color: #fff;
+    --cc-btn-primary-hover-border-color: var(--primary-dark);
+    --cc-btn-secondary-bg: var(--accent-warm-soft);
+    --cc-btn-secondary-color: var(--text);
+    --cc-btn-secondary-border-color: var(--border-warm);
+    --cc-btn-secondary-hover-bg: var(--accent-warm);
+    --cc-btn-secondary-hover-color: var(--text);
+    --cc-btn-secondary-hover-border-color: var(--accent-warm);
+    --cc-separator-border-color: var(--border);
+    --cc-toggle-on-bg: var(--primary);
+    --cc-toggle-off-bg: #9b9486;
+    --cc-toggle-on-knob-bg: #fff;
+    --cc-toggle-off-knob-bg: #fff;
+    --cc-toggle-enabled-icon-color: var(--primary);
+    --cc-toggle-disabled-icon-color: #9b9486;
+    --cc-toggle-readonly-bg: #cfc9bd;
+    --cc-toggle-readonly-knob-bg: #fff;
+    --cc-toggle-readonly-knob-icon-color: #cfc9bd;
+    --cc-section-category-border: var(--border);
+    --cc-cookie-category-block-bg: var(--bg);
+    --cc-cookie-category-block-border: var(--border);
+    --cc-cookie-category-block-hover-bg: var(--bg-warm);
+    --cc-cookie-category-block-hover-border: var(--border-warm);
+    --cc-cookie-category-expanded-block-bg: var(--surface-warm);
+    --cc-cookie-category-expanded-block-hover-bg: var(--bg-warm);
+    --cc-overlay-bg: rgba(44, 40, 37, 0.45);
+    --cc-footer-bg: var(--bg-warm);
+    --cc-footer-color: var(--text-muted);
+    --cc-footer-border-color: var(--border);
+  }
+
+  #cc-main .cm__title,
+  #cc-main .pm__title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  #cc-main .cm,
+  #cc-main .pm {
+    border: 1px solid var(--border-warm);
+    box-shadow: 0 18px 48px rgba(25, 22, 18, 0.16);
+  }
+
+  #cc-main .cm__btn,
+  #cc-main .pm__btn {
+    font-weight: 600;
+  }
+
+  #cc-main .cm__btn:focus-visible,
+  #cc-main .pm__btn:focus-visible,
+  #cc-main a:focus-visible,
+  #cc-main button:focus-visible {
+    outline: 2px solid var(--primary-dark);
+    outline-offset: 2px;
+  }
+
+  #cc-main .pm__badge {
+    background: var(--accent-warm-soft);
+    color: var(--primary-dark);
+  }
+
+/* ------------------------------------------------------------------
+   Datenschutz: Tabelle der Cookies/Speichereinträge + Einstellungen-Button
+   ------------------------------------------------------------------ */
+.legal-page .legal-table-wrap {
+  margin: 12px 0 14px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 8px);
+  -webkit-overflow-scrolling: touch;
+}
+
+.legal-page .legal-table-wrap:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.legal-page .legal-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.legal-page .legal-table th,
+.legal-page .legal-table td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.legal-page .legal-table th {
+  font-weight: 600;
+  color: var(--text);
+  background: rgba(var(--primary-rgb), 0.05);
+  white-space: nowrap;
+}
+
+.legal-page .legal-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.legal-page .legal-table code {
+  white-space: nowrap;
+}
+
+.legal-page .legal-section p .legal-cc-btn {
+  margin-top: 6px;
+}
+
+.legal-page .legal-section p + p,
+.legal-page .legal-section ul + p {
+  margin-top: 10px;
+}
+
+@media (max-width: 640px) {
+  .legal-page .legal-table-wrap {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .legal-page .legal-table {
+    min-width: 0;
+  }
+
+  .legal-page .legal-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .legal-page .legal-table,
+  .legal-page .legal-table tbody,
+  .legal-page .legal-table tr,
+  .legal-page .legal-table td {
+    display: block;
+  }
+
+  .legal-page .legal-table tr {
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: rgba(var(--primary-rgb), 0.03);
+  }
+
+  .legal-page .legal-table td {
+    position: relative;
+    padding: 5px 0 5px 102px;
+    border-bottom: 0;
+  }
+
+  .legal-page .legal-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 92px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .legal-page .legal-table code {
+    white-space: normal;
+    word-break: break-all;
+  }
+}

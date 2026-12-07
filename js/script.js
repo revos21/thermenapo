@@ -201,6 +201,15 @@
   var widgets = document.querySelectorAll('[data-map-widget]');
   if (!widgets.length) return;
 
+  /* Google Maps nur mit Einwilligung (Kategorie „Externe Medien“ im Consent-Tool, js/consent.js).
+     Klick auf „Karte laden“ = Einwilligung für diesen Dienst; widerrufbar über „Cookie-Einstellungen“. */
+  function mapsAllowed() {
+    var cc = window.CookieConsent;
+    return !!(cc && cc.acceptedService && cc.acceptedService('googlemaps', 'external'));
+  }
+
+  var loaders = [];
+
   widgets.forEach(function (widget) {
     var loadBtn = widget.querySelector('[data-map-load]');
     var consent = widget.querySelector('[data-map-consent]');
@@ -209,7 +218,8 @@
     var embedSrc = widget.getAttribute('data-map-embed-src');
     if (!loadBtn || !consent || !iframe || !embedSrc) return;
 
-    loadBtn.addEventListener('click', function () {
+    function loadMap(moveFocus) {
+      if (iframe.getAttribute('src')) return;
       iframe.src = embedSrc;
       iframe.classList.remove('map-embed--hidden');
       consent.classList.add('map-consent--hidden');
@@ -217,14 +227,36 @@
       if (actions) {
         actions.classList.remove('map-actions--hidden');
       }
+      if (!moveFocus) return;
       var firstAction = actions && actions.querySelector('button');
       if (firstAction) {
         firstAction.focus();
       } else {
         iframe.focus();
       }
+    }
+
+    loaders.push(loadMap);
+
+    loadBtn.addEventListener('click', function () {
+      var cc = window.CookieConsent;
+      if (cc && cc.acceptService) {
+        var services = (cc.getUserPreferences().acceptedServices || {}).external || [];
+        if (services.indexOf('googlemaps') === -1) cc.acceptService(services.concat('googlemaps'), 'external');
+      }
+      loadMap(true);
     });
+
+    if (mapsAllowed()) loadMap(false);
   });
+
+  function syncMaps() {
+    if (!mapsAllowed()) return;
+    loaders.forEach(function (load) { load(false); });
+  }
+
+  window.addEventListener('cc:onConsent', syncMaps);
+  window.addEventListener('cc:onChange', syncMaps);
 })();
 
 (function () {
@@ -400,7 +432,32 @@
 
   if (wasDismissed()) return;
 
-  openPromo();
+  // Erst nach der Cookie-Entscheidung öffnen, damit Banner und Pop-up nicht gleichzeitig erscheinen.
+  var cc = window.CookieConsent;
+  if (cc && cc.validConsent && !cc.validConsent()) {
+    window.addEventListener('cc:onConsent', function onConsent() {
+      window.removeEventListener('cc:onConsent', onConsent);
+      window.setTimeout(openPromo, 450);
+    });
+  } else {
+    openPromo();
+  }
+
+  // Fokus bleibt im Dialog, solange er offen ist (WCAG 2.4.3)
+  modal.addEventListener('keydown', function (event) {
+    if (event.key !== 'Tab' || modal.hidden || !dialog) return;
+    var focusables = dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
 
   dismissEls.forEach(function (el) {
     el.addEventListener('click', function (event) {

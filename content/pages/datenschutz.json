@@ -11,7 +11,7 @@
   },
   "legal": {
     "placeholder": false,
-    "updated": "2026-07",
+    "updated": "2026-12",
     "sections": [
       {
         "title": "Verantwortlicher",
@@ -19,55 +19,63 @@
       },
       {
         "title": "Allgemeine Hinweise",
-        "body": "Informations- und Kontaktwebsite ohne eigenen Webshop; kein Profiling; DSGVO und DSG"
+        "body": "Informations- und Kontaktwebsite ohne eigenen Webshop; kein Profiling; Statistik nur mit Einwilligung; kein Marketing-Tracking"
       },
       {
         "title": "Hosting und Server-Logfiles",
-        "body": "Netlify, Inc. (USA) – Logfiles, Art. 6 Abs. 1 lit. f DSGVO"
+        "body": "Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA – Logfiles, Art. 6 Abs. 1 lit. f DSGVO; Weiterleitung der Statistik-Anfragen an PostHog"
       },
       {
         "title": "Kontaktformular",
-        "body": "Netlify Forms + Resend, Pflicht-Einwilligung per Checkbox (Art. 6 Abs. 1 lit. a DSGVO), Widerruf per E-Mail"
+        "body": "Netlify Forms + Resend (Plus Five Five, Inc.), Pflicht-Einwilligung per Checkbox (Art. 6 Abs. 1 lit. a DSGVO), Widerruf per E-Mail, Hinweis: keine Gesundheitsdaten senden"
       },
       {
         "title": "Spam-Schutz",
         "body": "Honeypot-Feld im Kontaktformular, Art. 6 Abs. 1 lit. f DSGVO"
       },
       {
-        "title": "Schriftarten",
-        "body": "Fraunces und Manrope lokal gehostet (kein Google Fonts CDN)"
+        "title": "Schriftarten und Programmbibliotheken",
+        "body": "Fraunces, Manrope und alle Skripte (inkl. CookieConsent) lokal gehostet, kein externes CDN"
+      },
+      {
+        "title": "Einwilligungsverwaltung",
+        "body": "CookieConsent v3 (selbst gehostet); erste Ebene „Alle akzeptieren“ / „Alle ablehnen“ gleichwertig + „Einstellungen“; Kategorien notwendig, Statistik, Externe Medien; Cookie ta_consent 6 Monate; Widerruf über „Cookie-Einstellungen“ im Footer; § 165 Abs. 3 TKG 2021, Art. 6 Abs. 1 lit. c iVm Art. 7 Abs. 1 DSGVO"
+      },
+      {
+        "title": "Webanalyse mit PostHog",
+        "body": "Nur mit Einwilligung; PostHog, Inc. (USA), PostHog Cloud EU Frankfurt, Proxy über eigene Domain; Seitenaufrufe, Klicks, Heatmaps, KI-Herkunft; keine Formularinhalte, keine Sitzungsaufzeichnung, keine IP; § 165 Abs. 3 TKG + Art. 6 Abs. 1 lit. a DSGVO; Cookie 6 Monate, Daten max. 12 Monate"
       },
       {
         "title": "Google Maps",
-        "body": "Einbettung auf Startseite und Kontakt erst nach Einwilligung per „Karte laden“ (Art. 6 Abs. 1 lit. a DSGVO)"
+        "body": "Einbettung auf Startseite und Kontakt erst nach Einwilligung (Kategorie „Externe Medien“ oder Button „Karte laden“), Wahl gespeichert und widerrufbar; § 165 Abs. 3 TKG + Art. 6 Abs. 1 lit. a DSGVO"
       },
       {
         "title": "Externe Links",
-        "body": "Apothekensuche, Google Maps, Apple Karten, Partner-Webshop – Verarbeitung beim jeweiligen Anbieter"
+        "body": "Apothekensuche, Google Maps, Apple Karten, Partner-Webshop – Verarbeitung beim jeweiligen Anbieter; Klickzählung nur mit Statistik-Einwilligung"
       },
       {
-        "title": "Cookies",
-        "body": "Keine Marketing-/Tracking-Cookies; technisch notwendige Speicherung, kein Cookie-Banner"
+        "title": "Cookies und Speicher im Browser",
+        "body": "Tabelle: ta_consent, season-dismissed-…, promo-…, ph_…_posthog, ph_…_window_id/primary_window_exists, __ph_opt_in_out_…, Google-Cookies"
       },
       {
         "title": "Drittlandübermittlung",
-        "body": "USA-Übermittlung bei Netlify, Resend und Google Maps; SCCs und/oder EU-US DPF"
+        "body": "Netlify, Resend, PostHog, Google (USA): EU-U.S. Data Privacy Framework (Art. 45 DSGVO) bzw. Standardvertragsklauseln (Art. 46 DSGVO)"
       },
       {
         "title": "Speicherdauer",
-        "body": "Zweckgebunden; Kontaktanfragen bis Erledigung; Logfiles gemäß Hoster"
+        "body": "Logfiles, Kontaktanfragen, Netlify Forms, PostHog max. 12 Monate, ta_consent 6 Monate, Einwilligungsnachweise"
       },
       {
         "title": "Datensicherheit",
-        "body": "HTTPS, technische und organisatorische Maßnahmen, Auftragsverarbeitung"
+        "body": "HTTPS/TLS, Content-Security-Policy, Auftragsverarbeitungsverträge"
       },
       {
-        "title": "Betroffenenrechte",
-        "body": "Art. 15–21 DSGVO, Widerruf, Beschwerde bei Österreichischer Datenschutzbehörde (DSB)"
+        "title": "Ihre Rechte",
+        "body": "Art. 15–21 DSGVO, Widerruf über Cookie-Einstellungen, Art. 11 DSGVO bei pseudonymen Statistikdaten, Beschwerde bei der DSB"
       },
       {
         "title": "Änderungen",
-        "body": "Stand Juli 2026; Anpassung bei Änderungen von Website, Diensten oder Recht"
+        "body": "Anpassung bei Änderungen von Website, Diensten oder Rechtslage"
       }
     ]
   }

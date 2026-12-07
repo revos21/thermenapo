@@ -56,6 +56,7 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="../css/vendor/cookieconsent-3.3.1.css">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
@@ -90,7 +91,7 @@
       <div class="section-inner">
         <h1 class="page-title">Datenschutz</h1>
 
-        <p class="section-lead">Stand: Juli 2026. Wir informieren Sie transparent über die Verarbeitung personenbezogener Daten auf dieser Website gemäß der Datenschutz-Grundverordnung (DSGVO) und dem österreichischen Datenschutzgesetz (DSG).</p>
+        <p class="section-lead">Stand: Dezember 2026. Wir informieren Sie transparent über die Verarbeitung personenbezogener Daten auf dieser Website gemäß der Datenschutz-Grundverordnung (DSGVO) und dem österreichischen Datenschutzgesetz (DSG).</p>
 
         <div class="legal-section">
           <h2>1. Verantwortlicher</h2>
@@ -110,13 +111,13 @@ E-Mail: <a href="mailto:office@thermen-apo.at">office@thermen-apo.at</a></p>
         <div class="legal-section">
           <h2>2. Allgemeine Hinweise</h2>
           <p>Diese Website dient der Information über unsere Apotheke, unsere Leistungen und Produkte sowie der Kontaktaufnahme. Wir betreiben keinen eigenen Online-Shop auf dieser Website. Bestellungen können über einen externen Online-Shop einer Apotheke unserer Apothekengruppe abgewickelt werden (<a href="../webshop/">Partner-Webshop</a>); dort gelten die jeweiligen Datenschutzbestimmungen des Shop-Betreibers.</p>
-          <p>Personenbezogene Daten sind alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen. Wir verarbeiten personenbezogene Daten nur, soweit dies zur Bereitstellung dieser Website, zur Bearbeitung Ihrer Anfragen oder aufgrund gesetzlicher Verpflichtungen erforderlich ist.</p>
-          <p>Es findet keine automatisierte Entscheidungsfindung einschließlich Profiling im Sinne von Art. 22 DSGVO statt. Wir setzen keine Webanalyse- oder Marketing-Tracking-Tools ein.</p>
+          <p>Personenbezogene Daten sind alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen. Wir verarbeiten personenbezogene Daten nur, soweit dies zur Bereitstellung dieser Website, zur Bearbeitung Ihrer Anfragen, aufgrund Ihrer Einwilligung oder aufgrund gesetzlicher Verpflichtungen erforderlich ist.</p>
+          <p>Eine automatisierte Entscheidungsfindung einschließlich Profiling im Sinne von Art. 22 DSGVO findet nicht statt. Eine Webanalyse (Statistik) setzen wir nur ein, wenn Sie ausdrücklich eingewilligt haben (siehe Abschnitte 7 und 8). Werbe- oder Marketing-Tracking setzen wir nicht ein.</p>
         </div>
 
         <div class="legal-section">
           <h2>3. Hosting und Server-Logfiles</h2>
-          <p>Diese Website wird bei <strong>Netlify, Inc.</strong>, 44 Montgomery Street, Suite 300, San Francisco, CA 94104, USA, gehostet. Netlify verarbeitet Daten in unserem Auftrag als Auftragsverarbeiter.</p>
+          <p>Diese Website wird bei <strong>Netlify, Inc.</strong>, 101 2nd Street, San Francisco, CA 94105, USA, gehostet. Netlify verarbeitet Daten in unserem Auftrag als Auftragsverarbeiter. Netlify leitet außerdem die Statistik-Anfragen an PostHog weiter, sofern Sie in die Statistik eingewilligt haben (siehe Abschnitt 8).</p>
           <p>Beim Aufruf der Website werden technisch notwendige Daten automatisch erfasst und in Server-Logfiles gespeichert, insbesondere:</p>
           <ul>
             <li>IP-Adresse des anfragenden Geräts</li>
@@ -125,11 +126,7 @@ E-Mail: <a href="mailto:office@thermen-apo.at">office@thermen-apo.at</a></p>
             <li>Browsertyp und -version, Betriebssystem</li>
             <li>Referrer-URL (zuvor besuchte Seite)</li>
           </ul>
-          <p><strong>Zweck:</strong> Bereitstellung, Stabilität, Sicherheit und Fehleranalyse des Website-Betriebs.<br>
-<strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und funktionsfähigen Webauftritt).<br>
-<strong>Empfänger:</strong> Netlify, Inc. (Auftragsverarbeiter).<br>
-<strong>Speicherdauer:</strong> Die Logdaten werden vom Hoster nur so lange gespeichert, wie dies für den Betrieb und die Sicherheit erforderlich ist.<br>
-Weitere Informationen: <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener noreferrer">Netlify Datenschutzerklärung</a>.</p>
+          <p><strong>Zweck:</strong> Bereitstellung, Stabilität, Sicherheit und Fehleranalyse des Website-Betriebs.<br><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und funktionsfähigen Webauftritt).<br><strong>Empfänger:</strong> Netlify, Inc. (Auftragsverarbeiter).<br><strong>Speicherdauer:</strong> Die Logdaten werden vom Hoster nur so lange gespeichert, wie dies für den Betrieb und die Sicherheit erforderlich ist.<br>Weitere Informationen: <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener noreferrer">Netlify Datenschutzerklärung</a>.</p>
         </div>
 
         <div class="legal-section">
@@ -144,88 +141,124 @@ Weitere Informationen: <a href="https://www.netlify.com/privacy/" target="_blank
             <li>Zeitpunkt der Übermittlung</li>
             <li>Einwilligungsnachweis (Feld <code>privacy-consent</code>)</li>
           </ul>
-          <p>Die Übermittlung und Zwischenspeicherung erfolgt über <strong>Netlify Forms</strong> (Netlify, Inc.). Zur Benachrichtigung unseres Teams per E-Mail nutzen wir den Dienst <strong>Resend</strong> (Resend, Inc., USA). Die Daten werden ausschließlich zur Bearbeitung Ihrer Anfrage verwendet.</p>
-          <p><strong>Zweck:</strong> Bearbeitung und Beantwortung Ihrer Kontaktanfrage.<br>
-<strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. a DSGVO (Einwilligung durch Checkbox vor Absenden); für die Bearbeitung Ihrer Anfrage zusätzlich Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche oder vertragliche Kommunikation) bzw. Art. 6 Abs. 1 lit. f DSGVO (allgemeine Anfragen).<br>
-<strong>Empfänger:</strong> Netlify, Inc. (Formularverarbeitung), Resend, Inc. (E-Mail-Versand an <a href="mailto:office@thermen-apo.at">office@thermen-apo.at</a>).<br>
-<strong>Speicherdauer:</strong> Bis zur abschließenden Bearbeitung Ihrer Anfrage; darüber hinaus nur bei gesetzlicher Aufbewahrungspflicht oder soweit ein Nachweis der Einwilligung erforderlich ist.<br>
-<strong>Widerruf:</strong> Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft per E-Mail an <a href="mailto:office@thermen-apo.at">office@thermen-apo.at</a> widerrufen. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt unberührt.<br>
-<strong>Pflicht zur Bereitstellung:</strong> Es besteht keine gesetzliche oder vertragliche Pflicht zur Bereitstellung der Daten; ohne die erforderlichen Angaben und Ihre Einwilligung können wir Ihre Anfrage über das Formular jedoch nicht bearbeiten.<br>
-Weitere Informationen: <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend Datenschutzerklärung</a>.</p>
+          <p>Die Übermittlung und Zwischenspeicherung erfolgt über <strong>Netlify Forms</strong> (Netlify, Inc.). Zur Benachrichtigung unseres Teams per E-Mail nutzen wir den Dienst <strong>Resend</strong> (Plus Five Five, Inc., USA). Die Daten werden ausschließlich zur Bearbeitung Ihrer Anfrage verwendet. Bitte senden Sie uns über das Formular keine Gesundheitsdaten oder Rezepte; für persönliche Gesundheitsfragen beraten wir Sie gerne telefonisch oder in der Apotheke.</p>
+          <p><strong>Zweck:</strong> Bearbeitung und Beantwortung Ihrer Kontaktanfrage.<br><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. a DSGVO (Einwilligung durch Checkbox vor Absenden); für die Bearbeitung Ihrer Anfrage zusätzlich Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche oder vertragliche Kommunikation) bzw. Art. 6 Abs. 1 lit. f DSGVO (allgemeine Anfragen).<br><strong>Empfänger:</strong> Netlify, Inc. (Formularverarbeitung), Plus Five Five, Inc. – Resend (E-Mail-Versand an <a href="mailto:office@thermen-apo.at">office@thermen-apo.at</a>).<br><strong>Speicherdauer:</strong> Bis zur abschließenden Bearbeitung Ihrer Anfrage; darüber hinaus nur bei gesetzlicher Aufbewahrungspflicht oder soweit ein Nachweis der Einwilligung erforderlich ist.<br><strong>Widerruf:</strong> Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft per E-Mail an <a href="mailto:office@thermen-apo.at">office@thermen-apo.at</a> widerrufen. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt unberührt.<br><strong>Pflicht zur Bereitstellung:</strong> Es besteht keine gesetzliche oder vertragliche Pflicht zur Bereitstellung der Daten; ohne die erforderlichen Angaben und Ihre Einwilligung können wir Ihre Anfrage über das Formular jedoch nicht bearbeiten.<br>Weitere Informationen: <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend Datenschutzerklärung</a>.</p>
         </div>
 
         <div class="legal-section">
           <h2>5. Spam-Schutz (Honeypot)</h2>
           <p>Zum Schutz unseres Kontaktformulars vor automatisierten Eingaben (Spam) verwenden wir ein technisches Honeypot-Feld. Dieses Feld ist für menschliche Besucherinnen und Besucher unsichtbar und darf nicht ausgefüllt werden. Wird das Feld dennoch befüllt, wird die Übermittlung unterdrückt.</p>
-          <p><strong>Zweck:</strong> Abwehr unerwünschter automatisierter Anfragen.<br>
-<strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Sicherheit und Funktionsfähigkeit des Kontaktformulars).</p>
+          <p><strong>Zweck:</strong> Abwehr unerwünschter automatisierter Anfragen.<br><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Sicherheit und Funktionsfähigkeit des Kontaktformulars).</p>
         </div>
 
         <div class="legal-section">
-          <h2>6. Schriftarten (Selbst-Hosting)</h2>
-          <p>Zur einheitlichen Darstellung verwenden wir die Schriftarten Fraunces und Manrope. Diese werden <strong>lokal von unserem Webserver</strong> ausgeliefert. Beim Seitenaufruf erfolgt kein Abruf bei Google Fonts oder anderen externen Schrift-CDNs; es werden keine IP-Adressen an Google zu diesem Zweck übermittelt.</p>
-          <p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem einheitlichen und ansprechenden Erscheinungsbild der Website).</p>
+          <h2>6. Schriftarten und Programmbibliotheken (Selbst-Hosting)</h2>
+          <p>Zur einheitlichen Darstellung verwenden wir die Schriftarten Fraunces und Manrope. Diese sowie alle Skripte dieser Website (einschließlich der Einwilligungsverwaltung) werden <strong>lokal von unserem Webserver</strong> ausgeliefert. Beim Seitenaufruf erfolgt kein Abruf bei Google Fonts oder anderen externen CDNs.</p>
+          <p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem einheitlichen, sicheren und ansprechenden Erscheinungsbild der Website).</p>
         </div>
 
-        <div class="legal-section">
-          <h2>7. Google Maps</h2>
-          <p>Auf der <a href="../">Startseite</a> und der Seite <a href="../kontakt/">Kontakt &amp; Anfahrt</a> können Sie eine eingebettete Kartenansicht von <strong>Google Maps</strong> (Google Ireland Limited / Google LLC, USA) laden. Die Karte wird <strong>nicht automatisch</strong> beim Seitenaufruf eingebunden, sondern erst nach Ihrer Einwilligung über den Button „Karte laden“. Beim Laden der Karte können personenbezogene Daten (insbesondere Ihre IP-Adresse) an Google übermittelt werden.</p>
+        <div class="legal-section" id="einwilligung">
+          <h2>7. Einwilligungsverwaltung (Cookie-Einstellungen)</h2>
+          <p>Beim ersten Besuch fragen wir Sie in einem Hinweisfenster, ob Sie optionale Dienste zulassen. Sie können gleichwertig „Alle akzeptieren“ oder „Alle ablehnen“ wählen oder unter „Einstellungen“ einzelne Kategorien freigeben:</p>
+          <ul>
+            <li><strong>Technisch notwendig</strong> – immer aktiv (z. B. Speicherung Ihrer Entscheidung)</li>
+            <li><strong>Statistik</strong> – Webanalyse mit PostHog (Abschnitt 8)</li>
+            <li><strong>Externe Medien</strong> – Kartenansicht von Google Maps (Abschnitt 9)</li>
+          </ul>
+          <p>Vor Ihrer Entscheidung werden keine optionalen Dienste geladen und keine nicht notwendigen Informationen auf Ihrem Gerät gespeichert. Die Website funktioniert auch ohne Einwilligung vollständig.</p>
+          <p>Ihre Entscheidung speichern wir im Cookie <code>ta_consent</code> auf Ihrem Gerät, zusammen mit einer zufällig erzeugten Einwilligungs-ID, dem Zeitpunkt und der Version unserer Einstellungen. Nach 6 Monaten oder wenn sich die eingesetzten Dienste ändern, fragen wir Sie erneut. Für die Einwilligungsverwaltung verwenden wir die Open-Source-Software CookieConsent, die wir selbst hosten; dabei werden keine Daten an Dritte übermittelt.</p>
+          <p><strong>Widerruf und Änderung:</strong> Über „Cookie-Einstellungen“ im Seitenfuß jeder Seite können Sie Ihre Entscheidung jederzeit ändern oder Ihre Einwilligung mit Wirkung für die Zukunft widerrufen – so einfach, wie Sie sie erteilt haben. Beim Widerruf der Statistik werden die zugehörigen Cookies und Speichereinträge gelöscht. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt unberührt.<br><strong>Rechtsgrundlage:</strong> § 165 Abs. 3 TKG 2021 (für die Speicherung Ihrer Entscheidung unbedingt erforderlich) sowie Art. 6 Abs. 1 lit. c DSGVO in Verbindung mit Art. 7 Abs. 1 DSGVO (Nachweis der Einwilligung).</p>
+          <p><button type="button" class="btn btn-outline legal-cc-btn" data-cc="show-preferencesModal">Cookie-Einstellungen öffnen</button></p>
+        </div>
+
+        <div class="legal-section" id="statistik">
+          <h2>8. Webanalyse mit PostHog (nur mit Einwilligung)</h2>
+          <p>Wenn Sie in die Kategorie „Statistik“ einwilligen, nutzen wir <strong>PostHog</strong>, einen Webanalysedienst der PostHog, Inc., 2261 Market Street #4008, San Francisco, CA 94114, USA. Wir verwenden PostHog Cloud EU: Die Daten werden auf Servern in Frankfurt am Main (Deutschland) verarbeitet und gespeichert. Die Anfragen laufen über unsere eigene Domain (Weiterleitung über Netlify); Ihr Browser baut keine direkte Verbindung zu PostHog auf.</p>
+          <p>Dabei verarbeiten wir:</p>
+          <ul>
+            <li>aufgerufene Seiten, Zeitpunkt und Dauer des Besuchs, die zuvor besuchte Seite (Referrer) und Kampagnenparameter (z. B. <code>utm_source</code>)</li>
+            <li>Klicks auf Elemente unserer Website (z. B. „Anrufen“, „Route planen“, „Nachtdienst“, „Zum Online-Shop“) samt Beschriftung des angeklickten Elements sowie Klickpositionen für zusammengefasste Heatmaps</li>
+            <li>ob Sie über einen KI-Assistenten (z. B. ChatGPT, Perplexity, Gemini oder Copilot) auf unsere Website gekommen sind</li>
+            <li>technische Angaben wie Browser, Betriebssystem, Gerätetyp, Bildschirmgröße und Spracheinstellung</li>
+            <li>eine zufällig erzeugte, pseudonyme Kennung sowie eine Sitzungskennung, die im Cookie bzw. im Browser-Speicher <code>ph_…</code> abgelegt werden</li>
+          </ul>
+          <p><strong>Nicht erfasst werden:</strong> Inhalte von Formularfeldern, Sitzungsaufzeichnungen (Bildschirmvideos) und Ihre IP-Adresse (die Speicherung von IP-Adressen ist in unserem PostHog-Projekt deaktiviert). Wir legen keine Nutzerprofile an, die Ihrem Namen zugeordnet werden, und führen die Daten nicht mit anderen Datenquellen zusammen.</p>
+          <p><strong>Zweck:</strong> Statistische Auswertung der Nutzung, um Inhalte und Bedienbarkeit unserer Website zu verbessern und zu erkennen, welche Informationen (z. B. Öffnungszeiten, Anfahrt, Leistungen) besonders gefragt sind.<br><strong>Rechtsgrundlage:</strong> § 165 Abs. 3 TKG 2021 und Art. 6 Abs. 1 lit. a DSGVO (Ihre Einwilligung).<br><strong>Empfänger:</strong> PostHog, Inc. als Auftragsverarbeiter (Auftragsverarbeitungsvertrag gemäß Art. 28 DSGVO); Netlify, Inc. für die technische Weiterleitung.<br><strong>Speicherdauer:</strong> Cookie und Speichereintrag 6 Monate; die Nutzungsdaten bei PostHog höchstens 12 Monate, danach werden sie gelöscht.<br><strong>Drittland:</strong> Die Daten werden in der EU gespeichert. Da PostHog, Inc. ihren Sitz in den USA hat, ist ein Zugriff aus den USA (z. B. für Wartung und Support) nicht ausgeschlossen; siehe Abschnitt 12.<br><strong>Widerruf:</strong> jederzeit über „Cookie-Einstellungen“ im Seitenfuß. Danach werden keine Daten mehr erfasst und die PostHog-Einträge auf Ihrem Gerät gelöscht.<br>Weitere Informationen: <a href="https://posthog.com/privacy" target="_blank" rel="noopener noreferrer">PostHog Datenschutzerklärung</a>.</p>
+        </div>
+
+        <div class="legal-section" id="karten">
+          <h2>9. Google Maps</h2>
+          <p>Auf der <a href="../">Startseite</a> und der Seite <a href="../kontakt/">Kontakt &amp; Anfahrt</a> können Sie eine eingebettete Kartenansicht von <strong>Google Maps</strong> laden. Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland; die Verarbeitung kann auch durch Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA, erfolgen.</p>
+          <p>Die Karte wird <strong>nicht automatisch</strong> eingebunden, sondern erst, wenn Sie in die Kategorie „Externe Medien“ eingewilligt haben – über die Cookie-Einstellungen oder mit dem Button „Karte laden“ direkt bei der Karte. Ihre Wahl wird gespeichert; danach wird die Karte auf diesen Seiten automatisch angezeigt, bis Sie die Einwilligung in den Cookie-Einstellungen widerrufen. Beim Laden der Karte werden Daten wie Ihre IP-Adresse an Google übermittelt, und Google kann eigene Cookies setzen.</p>
           <p>Zusätzlich bieten wir Links zur Routenplanung über Google Maps sowie – auf Mobilgeräten – über Apple Karten an. Diese externen Dienste werden erst beim bewussten Anklicken eines Links geöffnet.</p>
-          <p><strong>Zweck:</strong> Erleichterung der Anfahrt und Standortdarstellung.<br>
-<strong>Rechtsgrundlage (eingebettete Karte):</strong> Art. 6 Abs. 1 lit. a DSGVO (Einwilligung durch Klick auf „Karte laden“).<br>
-<strong>Rechtsgrundlage (externe Links):</strong> Ihre bewusste Nutzerhandlung; die Verarbeitung erfolgt dann ausschließlich beim jeweiligen Anbieter.<br>
-Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Datenschutzerklärung</a>.</p>
+          <p><strong>Zweck:</strong> Erleichterung der Anfahrt und Standortdarstellung.<br><strong>Rechtsgrundlage (eingebettete Karte):</strong> § 165 Abs. 3 TKG 2021 und Art. 6 Abs. 1 lit. a DSGVO (Einwilligung).<br><strong>Rechtsgrundlage (externe Links):</strong> Ihre bewusste Nutzerhandlung; die Verarbeitung erfolgt dann ausschließlich beim jeweiligen Anbieter.<br>Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Datenschutzerklärung</a>.</p>
         </div>
 
         <div class="legal-section">
-          <h2>8. Externe Links</h2>
+          <h2>10. Externe Links</h2>
           <p>Unsere Website enthält Links zu externen Websites, insbesondere:</p>
           <ul>
             <li>Apothekensuche / Nachtdienst (<a href="https://www.apothekerkammer.at/apothekensuche" target="_blank" rel="noopener noreferrer">apothekerkammer.at</a>)</li>
             <li>Google Maps und Apple Karten (Routenplanung)</li>
             <li>Online-Shop einer Apotheke unserer Apothekengruppe (sofern verlinkt)</li>
           </ul>
-          <p>Beim Anklicken eines externen Links verlassen Sie unsere Website. Für die Datenverarbeitung auf der Zielwebsite ist ausschließlich der jeweilige Betreiber verantwortlich. Wir binden keine fremden Shops ein und setzen auf unserer Website kein Tracking für externe Shop-Besuche ein.</p>
+          <p>Beim Anklicken eines externen Links verlassen Sie unsere Website. Für die Datenverarbeitung auf der Zielwebsite ist ausschließlich der jeweilige Betreiber verantwortlich. Wir binden keine fremden Shops ein. Haben Sie in die Statistik eingewilligt, zählen wir lediglich, dass ein solcher Link angeklickt wurde; an den Betreiber der Zielwebsite übermitteln wir dabei keine Daten.</p>
+        </div>
+
+        <div class="legal-section" id="cookies">
+          <h2>11. Cookies und Speicher im Browser</h2>
+          <p>Technisch notwendige Speicherungen setzen wir gemäß § 165 Abs. 3 TKG 2021 ein, weil sie für einen von Ihnen ausdrücklich gewünschten Dienst unbedingt erforderlich sind. Alle anderen Speicherungen erfolgen nur mit Ihrer Einwilligung. Folgende Einträge können auf Ihrem Gerät gespeichert werden:</p>
+          <div class="legal-table-wrap" role="region" aria-label="Übersicht Cookies und Speichereinträge" tabindex="0">
+            <table class="legal-table">
+              <thead>
+                <tr><th scope="col">Name</th><th scope="col">Art</th><th scope="col">Kategorie</th><th scope="col">Zweck</th><th scope="col">Dauer</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="Name"><code>ta_consent</code></td><td data-label="Art">Cookie</td><td data-label="Kategorie">notwendig</td><td data-label="Zweck">Speichert Ihre Einwilligungsentscheidung (Kategorien, Einwilligungs-ID, Zeitpunkt)</td><td data-label="Dauer">6 Monate</td></tr>
+                <tr><td data-label="Name"><code>season-dismissed-…</code></td><td data-label="Art">lokaler Speicher</td><td data-label="Kategorie">notwendig</td><td data-label="Zweck">Merkt sich, dass Sie den Saisongruß ausgeblendet haben</td><td data-label="Dauer">bis zur Löschung im Browser</td></tr>
+                <tr><td data-label="Name"><code>promo-…</code></td><td data-label="Art">lokaler Speicher</td><td data-label="Kategorie">notwendig</td><td data-label="Zweck">Merkt sich, dass Sie einen Aktionshinweis geschlossen haben</td><td data-label="Dauer">bis zur Löschung im Browser</td></tr>
+                <tr><td data-label="Name"><code>ph_…_posthog</code></td><td data-label="Art">Cookie und lokaler Speicher</td><td data-label="Kategorie">Statistik</td><td data-label="Zweck">Pseudonyme Besucher- und Sitzungskennung (PostHog)</td><td data-label="Dauer">6 Monate</td></tr>
+                <tr><td data-label="Name"><code>ph_…_window_id</code>, <code>ph_…_primary_window_exists</code></td><td data-label="Art">Sitzungsspeicher</td><td data-label="Kategorie">Statistik</td><td data-label="Zweck">Zuordnung von Seitenaufrufen zu einem Browserfenster (PostHog)</td><td data-label="Dauer">bis zum Schließen des Tabs</td></tr>
+                <tr><td data-label="Name"><code>__ph_opt_in_out_…</code></td><td data-label="Art">lokaler Speicher</td><td data-label="Kategorie">notwendig</td><td data-label="Zweck">Verhindert nach einem Widerruf, dass die gerade geöffnete Seite noch Daten sendet</td><td data-label="Dauer">bis zum nächsten Seitenaufruf</td></tr>
+                <tr><td data-label="Name">Cookies von Google (z. B. <code>NID</code>)</td><td data-label="Art">Cookie (google.com)</td><td data-label="Kategorie">Externe Medien</td><td data-label="Zweck">Werden von Google beim Laden der Karte gesetzt; Details in der Datenschutzerklärung von Google</td><td data-label="Dauer">laut Google</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Sie können gespeicherte Cookies und Einträge zusätzlich jederzeit in den Einstellungen Ihres Browsers löschen.</p>
         </div>
 
         <div class="legal-section">
-          <h2>9. Cookies und vergleichbare Technologien</h2>
-          <p>Wir setzen keine Marketing- oder Analyse-Cookies ein. Technisch notwendige Cookies bzw. vergleichbare Speichertechnologien können durch den Hosting-Anbieter oder den Formular-Dienst im Rahmen des Betriebs verwendet werden. Diese sind für die Funktion der Website erforderlich.</p>
-          <p>Da wir keine nicht notwendigen Cookies oder Tracking-Technologien einsetzen, ist derzeit kein Cookie-Einwilligungsbanner erforderlich. Für technisch notwendige Speicherungen gilt das österreichische Telekommunikationsgesetz (TKG 2021) in der jeweils geltenden Fassung.</p>
-        </div>
-
-        <div class="legal-section">
-          <h2>10. Drittlandübermittlung</h2>
-          <p>Einige der von uns eingesetzten Dienste haben ihren Sitz in den USA (insbesondere Netlify, Resend und Google Maps). Bei der Nutzung dieser Dienste können personenbezogene Daten in ein Drittland übermittelt werden, in dem kein der EU vergleichbares Datenschutzniveau vorliegt.</p>
-          <p>Die Übermittlung erfolgt auf Grundlage geeigneter Garantien gemäß Art. 46 DSGVO, insbesondere:</p>
+          <h2>12. Drittlandübermittlung</h2>
+          <p>Einige der von uns eingesetzten Dienste haben ihren Sitz in den USA (Netlify, Resend, PostHog und Google). Bei der Nutzung dieser Dienste können personenbezogene Daten in die USA übermittelt werden oder von dort aus zugänglich sein. Die Übermittlung erfolgt auf folgenden Grundlagen:</p>
           <ul>
-            <li>Standardvertragsklauseln der Europäischen Kommission, soweit vom jeweiligen Anbieter vereinbart, und/oder</li>
-            <li>eines Angemessenheitsbeschlusses der Europäischen Kommission (z. B. EU-US Data Privacy Framework), soweit der Anbieter dort zertifiziert ist.</li>
+            <li>Angemessenheitsbeschluss der Europäischen Kommission zum <strong>EU-U.S. Data Privacy Framework</strong> (Art. 45 DSGVO), soweit der Anbieter dort zertifiziert ist (insbesondere Netlify, Google und PostHog);</li>
+            <li>im Übrigen geeignete Garantien gemäß Art. 46 DSGVO, insbesondere die Standardvertragsklauseln der Europäischen Kommission.</li>
           </ul>
-          <p>Trotz dieser Schutzmaßnahmen kann nicht ausgeschlossen werden, dass Behörden in Drittländern auf Ihre Daten zugreifen. Nähere Informationen zu den Garantien entnehmen Sie bitte den Datenschutzerklärungen der jeweiligen Anbieter.</p>
-          <p>Die eingebettete Google-Maps-Karte wird erst nach Ihrer Einwilligung geladen (siehe Abschnitt 7). Die Verarbeitung durch Netlify und Resend im Rahmen des Website-Betriebs bzw. Kontaktformulars erfolgt zur Erfüllung des jeweiligen Zwecks und auf den genannten Rechtsgrundlagen.</p>
+          <p>Den aktuellen Zertifizierungsstatus können Sie unter <a href="https://www.dataprivacyframework.gov/list" target="_blank" rel="noopener noreferrer">dataprivacyframework.gov</a> einsehen. Die Statistikdaten von PostHog werden in der EU (Frankfurt am Main) gespeichert; Google Maps wird erst nach Ihrer Einwilligung geladen (Abschnitt 9).</p>
         </div>
 
         <div class="legal-section">
-          <h2>11. Speicherdauer</h2>
+          <h2>13. Speicherdauer</h2>
           <p>Wir verarbeiten personenbezogene Daten nur so lange, wie dies für die jeweiligen Zwecke erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen:</p>
           <ul>
             <li><strong>Server-Logfiles:</strong> nur so lange, wie der Hoster sie für Betrieb und Sicherheit benötigt.</li>
             <li><strong>Kontaktanfragen:</strong> bis zur abschließenden Bearbeitung; danach Löschung, sofern keine gesetzliche Aufbewahrungspflicht entgegensteht.</li>
             <li><strong>Formulardaten bei Netlify:</strong> gemäß den Vorgaben und Löschfristen von Netlify; auf Anfrage löschen wir Daten, soweit wir hierzu in der Lage sind.</li>
+            <li><strong>Statistikdaten (PostHog):</strong> höchstens 12 Monate; Cookies und Speichereinträge 6 Monate.</li>
+            <li><strong>Einwilligungsentscheidung (<code>ta_consent</code>):</strong> 6 Monate, danach fragen wir erneut.</li>
             <li><strong>Einwilligungsnachweise:</strong> solange erforderlich, um die Erteilung und gegebenenfalls den Widerruf der Einwilligung nachweisen zu können.</li>
           </ul>
         </div>
 
         <div class="legal-section">
-          <h2>12. Datensicherheit</h2>
-          <p>Wir treffen angemessene technische und organisatorische Maßnahmen, um Ihre personenbezogenen Daten vor Verlust, Missbrauch und unbefugtem Zugriff zu schützen. Die Übertragung zwischen Ihrem Browser und unserer Website erfolgt verschlüsselt über HTTPS (TLS).</p>
-          <p>Bei der Beauftragung externer Dienstleister (z. B. Hosting, E-Mail-Versand) achten wir auf deren Datenschutz- und Sicherheitsstandards und schließen – soweit erforderlich – Auftragsverarbeitungsverträge ab.</p>
+          <h2>14. Datensicherheit</h2>
+          <p>Wir treffen angemessene technische und organisatorische Maßnahmen, um Ihre personenbezogenen Daten vor Verlust, Missbrauch und unbefugtem Zugriff zu schützen. Die Übertragung zwischen Ihrem Browser und unserer Website erfolgt verschlüsselt über HTTPS (TLS). Zusätzlich schränken Sicherheitsrichtlinien (u. a. Content-Security-Policy) ein, welche Inhalte und Verbindungen der Browser auf unserer Website zulässt.</p>
+          <p>Bei der Beauftragung externer Dienstleister (z. B. Hosting, E-Mail-Versand, Statistik) achten wir auf deren Datenschutz- und Sicherheitsstandards und schließen Auftragsverarbeitungsverträge ab.</p>
           <p>Absolute Sicherheit der Datenübertragung im Internet kann jedoch nicht garantiert werden.</p>
         </div>
 
         <div class="legal-section">
-          <h2>13. Ihre Rechte</h2>
+          <h2>15. Ihre Rechte</h2>
           <p>Sie haben im Rahmen der DSGVO und des österreichischen DSG insbesondere folgende Rechte:</p>
           <ul>
             <li><strong>Auskunft</strong> über die Sie betreffenden personenbezogenen Daten (Art. 15 DSGVO)</li>
@@ -234,19 +267,15 @@ Weitere Informationen: <a href="https://policies.google.com/privacy" target="_bl
             <li><strong>Einschränkung der Verarbeitung</strong> (Art. 18 DSGVO)</li>
             <li><strong>Datenübertragbarkeit</strong> (Art. 20 DSGVO), soweit anwendbar</li>
             <li><strong>Widerspruch</strong> gegen die Verarbeitung, die auf Art. 6 Abs. 1 lit. f DSGVO beruht, aus Gründen Ihrer besonderen Situation (Art. 21 DSGVO)</li>
-            <li><strong>Widerruf erteilter Einwilligungen</strong> mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO)</li>
+            <li><strong>Widerruf erteilter Einwilligungen</strong> mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO), für Statistik und externe Medien direkt über „Cookie-Einstellungen“ im Seitenfuß</li>
           </ul>
-          <p>Zur Ausübung Ihrer Rechte wenden Sie sich bitte an <a href="mailto:office@thermen-apo.at">office@thermen-apo.at</a>. Wir werden Ihr Anliegen unverzüglich, spätestens innerhalb eines Monats, bearbeiten.</p>
+          <p>Zur Ausübung Ihrer Rechte wenden Sie sich bitte an <a href="mailto:office@thermen-apo.at">office@thermen-apo.at</a>. Wir werden Ihr Anliegen unverzüglich, spätestens innerhalb eines Monats, bearbeiten. Da wir Statistikdaten nur pseudonym und ohne IP-Adresse speichern, können wir sie in der Regel keiner bestimmten Person zuordnen (Art. 11 DSGVO).</p>
           <p>Sie haben zudem das Recht, Beschwerde bei einer Aufsichtsbehörde einzulegen:</p>
-          <p><strong>Österreichische Datenschutzbehörde (DSB)</strong><br>
-Barichgasse 40–42<br>
-1030 Wien<br>
-Österreich<br>
-Website: <a href="https://www.dsb.gv.at" target="_blank" rel="noopener noreferrer">www.dsb.gv.at</a></p>
+          <p><strong>Österreichische Datenschutzbehörde (DSB)</strong><br>Barichgasse 40–42<br>1030 Wien<br>Österreich<br>Website: <a href="https://www.dsb.gv.at" target="_blank" rel="noopener noreferrer">www.dsb.gv.at</a></p>
         </div>
 
         <div class="legal-section">
-          <h2>14. Änderungen dieser Datenschutzerklärung</h2>
+          <h2>16. Änderungen dieser Datenschutzerklärung</h2>
           <p>Wir behalten uns vor, diese Datenschutzerklärung anzupassen, wenn sich unsere Website, die eingesetzten Dienste oder die rechtlichen Anforderungen ändern. Die jeweils aktuelle Fassung ist auf dieser Seite abrufbar.</p>
           <p><em>Hinweis: Diese Erklärung ist praxisnah auf den aktuellen Website-Betrieb abgestimmt. Eine abschließende rechtliche Prüfung durch eine Rechtsanwältin bzw. einen Rechtsanwalt oder spezialisierte Datenschutzberatung wird empfohlen.</em></p>
         </div>
@@ -266,10 +295,14 @@ Website: <a href="https://www.dsb.gv.at" target="_blank" rel="noopener noreferre
         <a href="../impressum/">Impressum</a>
         <a href="../datenschutz/">Datenschutz</a>
         <a href="../impressum/#ki-einsatz">KI-Hinweis</a>
+        <button type="button" class="footer-link-btn" data-cc="show-preferencesModal">Cookie-Einstellungen</button>
       </div>
     </div>
   </footer>
 
+  <script src="../js/vendor/cookieconsent-3.3.1.umd.js"></script>
+  <script src="../js/analytics.js"></script>
+  <script src="../js/consent.js"></script>
   <script src="../js/script.js"></script>
 </body>
 </html>

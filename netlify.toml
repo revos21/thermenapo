@@ -17,6 +17,20 @@
   to = "/kontakt/fehler/"
   status = 301
 
+# PostHog Cloud EU über die eigene Domain (Proxy). Skript und Events laufen über /ingest,
+# der Browser spricht nie direkt mit Drittanbietern; geladen wird nur nach Einwilligung.
+[[redirects]]
+  from = "/ingest/static/*"
+  to = "https://eu-assets.i.posthog.com/static/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/ingest/*"
+  to = "https://eu.i.posthog.com/:splat"
+  status = 200
+  force = true
+
 # ---------------------------------------------------------------------------
 # Sicherheits-Header (alle Seiten)
 # CSP: nur eigene Skripte; Google Maps nur als iframe (erst nach Einwilligung);
