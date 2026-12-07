@@ -2,7 +2,7 @@
   "page": "/impressum/",
   "seo": {
     "title": "Impressum – Thermen Apotheke Bad Waltersdorf",
-    "description": "Impressum und rechtliche Angaben der Thermen Apotheke Bad Waltersdorf KG gemäß ECG, UGB und Mediengesetz."
+    "description": "Impressum und rechtliche Angaben der Thermen Apotheke Bad Waltersdorf KG gemäß ECG, UGB und § 25 Mediengesetz, inkl. Hinweis zum KI-Einsatz."
   },
   "hero": {
     "h1": "Impressum",
@@ -10,7 +10,7 @@
     "ctas": []
   },
   "legal": {
-    "updated": "2026-07",
+    "updated": "2026-12",
     "sections": [
       {
         "title": "Betreiber",
@@ -25,24 +25,28 @@
         "body": "Mag. pharm. Doris Pieler"
       },
       {
-        "title": "Standort der Gewerbeberechtigung",
-        "body": "Bad Waltersdorf 6, 8271 Bad Waltersdorf, Österreich"
+        "title": "Berufsbezeichnung und Konzession",
+        "body": "Apothekerin bzw. Apotheker (verliehen in Österreich); öffentliche Apotheke mit Konzession nach dem Apothekengesetz; keine Anwendung der Gewerbeordnung"
       },
       {
         "title": "Aufsichtsbehörde",
         "body": "Bezirkshauptmannschaft Hartberg-Fürstenfeld"
       },
       {
-        "title": "Kammer- und Berufszugehörigkeit",
+        "title": "Kammerzugehörigkeit",
         "body": "Mitglied der Österreichischen Apothekerkammer"
       },
       {
         "title": "Berufsrechtliche Vorschriften",
-        "body": "Gewerbeordnung 1994 und apothekenrechtliche Bestimmungen; ris.bka.gv.at, apothekerkammer.at"
+        "body": "Apothekengesetz, Apothekenbetriebsordnung 2005, Arzneimittelgesetz, Apothekerkammergesetz 2001 und Berufsordnung; ris.bka.gv.at, apothekerkammer.at"
       },
       {
-        "title": "EU-Streitbeilegung",
-        "body": "ODR-Plattform ec.europa.eu/consumers/odr; keine Verpflichtung zur Verbraucherschlichtung"
+        "title": "Offenlegung gemäß § 25 Mediengesetz",
+        "body": "Medieninhaberin: Thermen Apotheke Bad Waltersdorf KG; Unternehmensgegenstand: Betrieb einer öffentlichen Apotheke; Blattlinie: Information über Apotheke, Leistungen, Sortiment und allgemeine Gesundheitsinformationen"
+      },
+      {
+        "title": "Verbraucherstreitbeilegung",
+        "body": "Keine Teilnahme an Verbraucherschlichtung; Beschwerden an office@thermen-apo.at (EU-OS-Plattform seit 20.07.2025 eingestellt)"
       },
       {
         "title": "Haftung für Inhalte",
@@ -57,8 +61,9 @@
         "body": "Schutz durch Urheberrecht; private Nutzung gestattet; Rechte Dritter beachtet"
       },
       {
-        "title": "Bildnachweise",
-        "body": "Eigene Aufnahmen, Gestaltungselemente oder lizenzierte Quellen"
+        "title": "Einsatz von Künstlicher Intelligenz (KI) und Bildnachweise",
+        "anchor": "ki-einsatz",
+        "body": "Art. 50 KI-VO: KI-bearbeitete Fotos (Team, Startseiten-Foto der Apothekerinnen, Außenansicht, Verkaufsraum) als „KI-bearbeitet“, Symbolbild Immunsystem als „KI-generiert“ sichtbar und maschinenlesbar (IPTC/C2PA) gekennzeichnet; Texte von pharmazeutischem Fachpersonal geprüft, redaktionell verantwortlich Mag. pharm. Doris Pieler; übrige Bilder eigene Aufnahmen oder lizenziert"
       },
       {
         "title": "Aktualisierung und Änderungen",

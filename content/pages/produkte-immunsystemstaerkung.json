@@ -2,19 +2,23 @@
   "page": "/produkte/immunsystemstaerkung/",
   "seo": {
     "title": "Immunsystemstärkung – Thermen Apotheke Bad Waltersdorf",
-    "description": "Wirksame Produkte zur Unterstützung der Abwehrkräfte: Pflanzenstoffe, Vitamine, Mineralstoffe. Beratung in Bad Waltersdorf."
+    "description": "Vitamine, Mineralstoffe und Pflanzenstoffe rund um Ihr Immunsystem – persönliche Beratung in der Thermen Apotheke Bad Waltersdorf."
   },
   "hero": {
-    "h1": "Wirksame Produkte zur Immunsystemstärkung",
-    "subline": "Die Abwehrkräfte natürlich unterstützen – mit Pflanzenstoffen, Vitaminen und Mineralstoffen.",
+    "h1": "Rund um Ihr Immunsystem",
+    "subline": "Ernährung, Lebensstil und ausgewählte Produkte – wir beraten Sie persönlich, was zu Ihnen passt.",
     "ctas": [
-      { "label": "Beratung vor Ort", "href": "/kontakt/", "primary": true }
+      {
+        "label": "Beratung vor Ort",
+        "href": "/kontakt/",
+        "primary": true
+      }
     ]
   },
   "sections": [
     {
       "title": "Ursachen und Unterstützung",
-      "body": "Stress, Schlafmangel oder einseitige Ernährung können die Abwehr belasten. Mit der richtigen Ernährung, ausreichend Bewegung und gezielter Ergänzung können Sie Ihre Abwehrkräfte unterstützen."
+      "body": "Ausgewogene Ernährung, Bewegung, ausreichend Schlaf und gute Hygiene sind die Grundlage. Vitamin C, Vitamin D und Zink tragen zu einer normalen Funktion des Immunsystems bei. Nahrungsergänzungsmittel sind kein Ersatz für eine abwechslungsreiche Ernährung und eine gesunde Lebensweise."
     },
     {
       "title": "Pflanzenstoffe, Vitamine und Mineralstoffe",
@@ -22,11 +26,11 @@
     },
     {
       "title": "Homöopathie und Abwehr",
-      "body": "Auch homöopathische Arzneimittel werden von vielen Menschen zur Unterstützung der Abwehr genutzt. Wir erklären Ihnen die Anwendung und helfen bei der Auswahl."
+      "body": "Zu homöopathischen Arzneimitteln beraten wir Sie gerne persönlich in der Apotheke."
     },
     {
       "title": "Tipps für den Alltag",
-      "body": "Ausgewogene Ernährung, Bewegung an der frischen Luft, ausreichend Schlaf und gute Hygiene können die Abwehr zusätzlich stärken. Gerne geben wir Ihnen Tipps, die zu Ihrem Alltag passen."
+      "body": "Ausgewogene Ernährung, Bewegung an der frischen Luft, ausreichend Schlaf und gute Hygiene gehören zu einem gesunden Lebensstil. Gerne geben wir Ihnen Tipps, die zu Ihrem Alltag passen."
     }
   ],
   "primaryCta": "Beratung vor Ort"

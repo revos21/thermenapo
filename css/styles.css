@@ -5493,3 +5493,77 @@
       transition: none !important;
     }
   }
+
+  /* ------------------------------------------------------------------
+     KI-Kennzeichnung (AI Act Art. 50 Abs. 4/5): sichtbares Label auf
+     KI-generierten bzw. KI-bearbeiteten Fotos. Erklärung: /impressum/#ki-einsatz
+     ------------------------------------------------------------------ */
+  .ai-media {
+    position: relative;
+  }
+
+  .ai-badge {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px 3px 3px;
+    border-radius: 999px;
+    background: rgba(253, 251, 247, 0.94);
+    border: 1px solid rgba(var(--primary-dark-rgb), 0.18);
+    box-shadow: 0 2px 8px rgba(44, 40, 37, 0.12);
+    color: var(--text);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .ai-badge-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--primary-dark);
+    color: #fff;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .ai-badge--generated .ai-badge-mark {
+    background: var(--text);
+  }
+
+  /* Hero: unterer Bildrand wird von der Info-Leiste überlappt → Label oben rechts */
+  .ai-badge--hero {
+    top: 18px;
+    right: 18px;
+    bottom: auto;
+    left: auto;
+    z-index: 6;
+  }
+
+  @media (max-width: 768px) {
+    .ai-badge {
+      left: 8px;
+      bottom: 8px;
+    }
+
+    /* Mobil liegt der obere Bildrand unter dem Sticky-Header → Label über dem unteren Fade */
+    .ai-badge--hero {
+      top: auto;
+      right: 12px;
+      bottom: 84px;
+      left: auto;
+    }
+  }

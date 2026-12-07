@@ -2,13 +2,17 @@
   "page": "/produkte/aromatherapie/",
   "seo": {
     "title": "Aromatherapie – Thermen Apotheke Bad Waltersdorf",
-    "description": "Beschwerden lindern mit Aromatherapie. Ätherische Öle, individuelle Mischungen. Beratung in Bad Waltersdorf."
+    "description": "Ätherische Öle und individuelle Duftmischungen in Apothekenqualität – persönliche Beratung in der Thermen Apotheke Bad Waltersdorf."
   },
   "hero": {
-    "h1": "Beschwerden lindern mit Aromatherapie",
+    "h1": "Wohlbefinden durch Düfte",
     "subline": "Ätherische Öle aus kontrollierter Gewinnung – für Wohlbefinden und gezielte Anwendung.",
     "ctas": [
-      { "label": "Beratung vor Ort", "href": "/kontakt/", "primary": true }
+      {
+        "label": "Beratung vor Ort",
+        "href": "/kontakt/",
+        "primary": true
+      }
     ]
   },
   "sections": [
@@ -26,7 +30,7 @@
     },
     {
       "title": "Einsatzbereiche",
-      "body": "Aromatherapie kann in vielen Bereichen unterstützen: von Entspannung über Konzentration bis zur Pflege. Wir erklären Ihnen die Anwendung und Hinweise (z. B. Schwangerschaft, Kinder, Allergien)."
+      "body": "Ätherische Öle werden für Raumduft, Bad oder Pflege verwendet. Wir erklären Ihnen die Anwendung und Hinweise (z. B. Schwangerschaft, Kinder, Allergien)."
     }
   ],
   "primaryCta": "Beratung vor Ort"

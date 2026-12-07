@@ -2,13 +2,17 @@
   "page": "/produkte/naturprodukte/",
   "seo": {
     "title": "Naturprodukte – Thermen Apotheke Bad Waltersdorf",
-    "description": "Heilen mit der Kraft der Natur: Seifen, Salben, Öle, Sirupe, Tees. Sonnentor-Tees und mehr in Bad Waltersdorf."
+    "description": "Naturprodukte aus der Apotheke: Seifen, Salben, Öle, Sirupe und Tees, u. a. Sonnentor-Tees – in Bad Waltersdorf."
   },
   "hero": {
-    "h1": "Heilen mit der Kraft der Natur",
+    "h1": "Kraft der Natur",
     "subline": "Seifen, Salben, Öle, Sirupe und Tees – natürlich und mit Beratung aus der Apotheke.",
     "ctas": [
-      { "label": "Beratung vor Ort", "href": "/kontakt/", "primary": true }
+      {
+        "label": "Beratung vor Ort",
+        "href": "/kontakt/",
+        "primary": true
+      }
     ]
   },
   "sections": [
