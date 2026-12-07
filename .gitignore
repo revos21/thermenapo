@@ -1,0 +1,16 @@
+# Abhängigkeiten & Build-Ausgabe
+node_modules/
+dist/
+frontend/node_modules/
+frontend/dist/
+
+# Netlify lokal
+.netlify/
+
+# Systemdateien
+.DS_Store
+Thumbs.db
+
+# Umgebungsvariablen
+.env
+.env.*

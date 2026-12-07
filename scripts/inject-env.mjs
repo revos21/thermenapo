@@ -1,9 +1,17 @@
+/**
+ * Setzt umgebungsabhängige Werte in einen Website-Ordner ein (Standard: dist/ via scripts/build.mjs).
+ *
+ *   PARTNER_SHOP_URL  – Ziel des Partner-Webshops (vollständige https-URL)
+ *
+ * 1. _redirects mit erzwungenem Redirect `302!` (/webshop/ → Partner-URL bzw. /kontakt/)
+ * 2. webshop/index.html – Meta-Refresh auf die Partner-URL (kein Inline-Skript wegen CSP)
+ * 3. Shop-Buttons – bei gesetzter Variable direkt href="https://…" statt /webshop/
+ *
+ * Direkt aufrufbar:  node scripts/inject-env.mjs [ordner]
+ */
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-
-const ROOT = process.cwd();
-const REDIRECTS_PATH = path.join(ROOT, "_redirects");
-const WEBSHOP_HTML_PATH = path.join(ROOT, "webshop", "index.html");
+import { pathToFileURL } from "node:url";
 
 const SHOP_LINK_FILES = [
   "index.html",
@@ -21,74 +29,76 @@ const SHOP_LINK_FILES = [
 
 const WEBSHOP_HREF = 'href="/webshop/"';
 const META_REFRESH_RE = /<meta http-equiv="refresh" content="[^"]*">/;
-const LOCATION_SCRIPT_RE =
-  /\s*<script>window\.location\.replace\([^)]*\);<\/script>\n?/;
+const LOCATION_SCRIPT_RE = /\s*<script>window\.location\.replace\([^)]*\);<\/script>\n?/;
+
+function escapeAttr(value) {
+  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+}
+
+// Nur vollständige https-URLs zulassen; normalisiert (WHATWG URL kodiert Sonderzeichen).
+export function normalizeShopUrl(raw) {
+  const value = (raw || "").trim();
+  if (!value) return "";
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    throw new Error(`PARTNER_SHOP_URL ist keine gültige URL: ${value}`);
+  }
+  if (url.protocol !== "https:") throw new Error("PARTNER_SHOP_URL muss mit https:// beginnen");
+  return url.href;
+}
 
 function buildRedirects(partnerShopUrl) {
   const target = partnerShopUrl || "/kontakt/";
-  // 302! = force redirect even when webshop/index.html exists (Netlify serves static files first by default)
-  return [
-    `/webshop    ${target}    302!`,
-    `/webshop/   ${target}    302!`,
-    "",
-  ].join("\n");
+  // 302! = erzwingen, auch wenn webshop/index.html existiert (Netlify liefert statische Dateien sonst zuerst)
+  return [`/webshop    ${target}    302!`, `/webshop/   ${target}    302!`, ""].join("\n");
 }
 
-async function updateWebshopPage(partnerShopUrl) {
-  let html = await readFile(WEBSHOP_HTML_PATH, "utf8");
-
-  if (partnerShopUrl) {
-    html = html.replace(
-      META_REFRESH_RE,
-      `<meta http-equiv="refresh" content="0;url=${partnerShopUrl}">`,
-    );
-    const script = `<script>window.location.replace(${JSON.stringify(partnerShopUrl)});</script>`;
-    if (LOCATION_SCRIPT_RE.test(html)) {
-      html = html.replace(LOCATION_SCRIPT_RE, `\n  ${script}\n`);
-    } else {
-      html = html.replace("</head>", `  ${script}\n</head>`);
-    }
-  } else {
-    html = html.replace(
-      META_REFRESH_RE,
-      '<meta http-equiv="refresh" content="0;url=../kontakt/">',
-    );
-    html = html.replace(LOCATION_SCRIPT_RE, "\n");
-  }
-
-  await writeFile(WEBSHOP_HTML_PATH, html, "utf8");
+async function updateWebshopPage(root, partnerShopUrl) {
+  const file = path.join(root, "webshop", "index.html");
+  let html = await readFile(file, "utf8");
+  const target = partnerShopUrl ? escapeAttr(partnerShopUrl) : "../kontakt/";
+  html = html.replace(META_REFRESH_RE, `<meta http-equiv="refresh" content="0;url=${target}">`);
+  html = html.replace(LOCATION_SCRIPT_RE, "\n");
+  await writeFile(file, html, "utf8");
 }
 
-async function updateShopLinks(partnerShopUrl) {
+async function updateShopLinks(root, partnerShopUrl) {
   if (!partnerShopUrl) return;
-
-  const partnerHref = `href="${partnerShopUrl}"`;
+  const partnerHref = `href="${escapeAttr(partnerShopUrl)}"`;
   for (const relativePath of SHOP_LINK_FILES) {
-    const filePath = path.join(ROOT, relativePath);
-    let html = await readFile(filePath, "utf8");
-    if (html.includes(WEBSHOP_HREF)) {
-      html = html.replaceAll(WEBSHOP_HREF, partnerHref);
-      await writeFile(filePath, html, "utf8");
-    }
+    const file = path.join(root, relativePath);
+    const html = await readFile(file, "utf8");
+    if (html.includes(WEBSHOP_HREF)) await writeFile(file, html.replaceAll(WEBSHOP_HREF, partnerHref), "utf8");
   }
 }
 
-async function main() {
-  const partnerShopUrl = (process.env.PARTNER_SHOP_URL || "").trim();
+export async function injectEnv(root, env = process.env) {
+  const partnerShopUrl = normalizeShopUrl(env.PARTNER_SHOP_URL);
 
-  await writeFile(REDIRECTS_PATH, buildRedirects(partnerShopUrl), "utf8");
-  await updateWebshopPage(partnerShopUrl);
-  await updateShopLinks(partnerShopUrl);
+  // _redirects ergänzen statt überschreiben (Build kann weitere Regeln enthalten)
+  const redirectsFile = path.join(root, "_redirects");
+  let existing = "";
+  try {
+    existing = await readFile(redirectsFile, "utf8");
+  } catch { /* noch nicht vorhanden */ }
+  const kept = existing.split("\n").filter((line) => line.trim() && !/^\/webshop\/?\s/.test(line));
+  await writeFile(redirectsFile, [buildRedirects(partnerShopUrl).trim(), ...kept, ""].join("\n"), "utf8");
 
-  const mode = partnerShopUrl ? "enabled" : "fallback to /kontakt/";
-  const linkMode = partnerShopUrl
-    ? `direct links in ${SHOP_LINK_FILES.length} pages`
-    : "shop links unchanged (/webshop/)";
-  console.log(`inject-env: partner shop ${mode}; wrote _redirects.`);
-  console.log(`inject-env: ${linkMode}; updated webshop/index.html.`);
+  await updateWebshopPage(root, partnerShopUrl);
+  await updateShopLinks(root, partnerShopUrl);
+
+  console.log(`inject-env: partner shop ${partnerShopUrl ? "enabled" : "fallback to /kontakt/"}; wrote _redirects.`);
+  console.log(
+    `inject-env: ${partnerShopUrl ? `direct links in ${SHOP_LINK_FILES.length} pages` : "shop links unchanged (/webshop/)"}; updated webshop/index.html.`,
+  );
 }
 
-main().catch((error) => {
-  console.error("inject-env failed:", error);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const root = process.argv[2] ? path.resolve(process.argv[2]) : process.cwd();
+  injectEnv(root).catch((error) => {
+    console.error("inject-env failed:", error.message || error);
+    process.exit(1);
+  });
+}

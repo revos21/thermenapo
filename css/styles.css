@@ -5778,3 +5778,9 @@
       z-index: 2;
     }
   }
+
+  /* ehemals Inline-Style (CSP): Team-Button auf "Über uns" */
+  .section-lead.section-lead--cta {
+    margin-top: -12px;
+    margin-bottom: 28px;
+  }

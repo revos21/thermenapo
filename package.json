@@ -5,7 +5,9 @@
     "start": "serve",
     "dev": "serve",
     "test": "node scripts/test-season.mjs",
-    "tag-ai-images": "node scripts/tag-ai-images.mjs"
+    "tag-ai-images": "node scripts/tag-ai-images.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs && serve dist"
   },
   "devDependencies": {
     "serve": "^14.2.4"
