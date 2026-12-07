@@ -5567,3 +5567,214 @@
       left: auto;
     }
   }
+
+  /* ------------------------------------------------------------------
+     Saisongruß (js/season.js): Advent · Weihnachten · Neujahr
+     Ruhiges Band unter dem Header; Sternanis-Strichzeichnung passend
+     zu den botanischen Illustrationen der Seite.
+     ------------------------------------------------------------------ */
+  .season-ribbon {
+    --season-gold: #9c8455;
+    --season-gold-soft: #b89b5e;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 140% at 50% 0%, rgba(255, 254, 251, 0.9) 0%, rgba(255, 254, 251, 0) 60%),
+      linear-gradient(90deg, var(--bg-warm) 0%, var(--accent-warm-soft) 22%, var(--accent-warm-soft) 78%, var(--bg-warm) 100%);
+    border-bottom: 1px solid var(--border-warm);
+    color: var(--text);
+  }
+
+  .season-ribbon-inner {
+    max-width: 1200px;
+    min-height: 58px;
+    margin: 0 auto;
+    padding: 9px 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .season-ribbon-text {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    column-gap: 14px;
+    row-gap: 2px;
+    text-align: center;
+  }
+
+  .season-ribbon-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.3125rem;
+    line-height: 1.25;
+    color: var(--primary-dark);
+    letter-spacing: 0.005em;
+  }
+
+  .season-ribbon-sub {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+  }
+
+  .season-ornament {
+    flex: none;
+    display: block;
+    color: var(--season-gold);
+  }
+
+  .season-anise {
+    width: 36px;
+    height: 36px;
+    transform: rotate(-8deg);
+  }
+
+  .season-anise-seed {
+    fill: rgba(156, 132, 85, 0.18);
+  }
+
+  .season-stars {
+    width: 46px;
+    height: 28px;
+  }
+
+  .season-star {
+    fill: var(--season-gold-soft);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: season-twinkle 5.2s ease-in-out infinite;
+  }
+
+  .season-star:nth-child(2) { animation-delay: 1.7s; }
+  .season-star:nth-child(3) { animation-delay: 3.4s; }
+
+  @keyframes season-twinkle {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .season-ribbon-link {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    text-underline-offset: 3px;
+  }
+
+  .season-ribbon-close {
+    position: absolute;
+    top: 50%;
+    right: max(14px, env(safe-area-inset-right, 0px));
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition);
+  }
+
+  .season-ribbon-close:hover {
+    background: rgba(var(--primary-rgb), 0.08);
+    color: var(--primary-dark);
+  }
+
+  .season-ribbon-close:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .season-ribbon.is-closing {
+    max-height: 0 !important;
+    opacity: 0;
+    border-bottom-color: transparent;
+    transition: max-height 0.36s ease, opacity 0.24s ease, border-color 0.36s ease;
+  }
+
+  @media (max-width: 768px) {
+    .season-ribbon-inner {
+      min-height: 0;
+      padding: 8px 50px 8px 14px;
+      gap: 10px;
+    }
+
+    .season-ribbon-text {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .season-ribbon-title {
+      font-size: 1.0625rem;
+      line-height: 1.2;
+    }
+
+    .season-ribbon-sub {
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+
+    .season-anise {
+      width: 28px;
+      height: 28px;
+    }
+
+    .season-stars {
+      display: none;
+    }
+
+    .season-ribbon-close {
+      right: max(8px, env(safe-area-inset-right, 0px));
+    }
+
+    /* Mobil schiebt sich der Hero per negativem Rand unter den Header.
+       Mit Grußband beginnt er darunter, sonst würde er das Band überdecken. */
+    .season-ribbon ~ main .hero.page-hero {
+      margin-top: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .season-star {
+      animation: none;
+      opacity: 0.85;
+    }
+
+    .season-ribbon.is-closing {
+      transition: none;
+    }
+  }
+
+  @media print {
+    .season-ribbon {
+      display: none;
+    }
+  }
+
+  /* Mobil zeigen die Unterseiten-Heros die (KI-bearbeitete) Außenansicht als Hintergrund
+     (.hero.page-hero::before) → Label nur dort einblenden. */
+  .ai-badge--page-hero {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .ai-badge.ai-badge--page-hero {
+      display: inline-flex;
+      top: calc(var(--hero-mobile-image-height) - 122px);
+      right: 12px;
+      bottom: auto;
+      left: auto;
+      z-index: 2;
+    }
+  }

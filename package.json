@@ -3,7 +3,9 @@
   "private": true,
   "scripts": {
     "start": "serve",
-    "dev": "serve"
+    "dev": "serve",
+    "test": "node scripts/test-season.mjs",
+    "tag-ai-images": "node scripts/tag-ai-images.mjs"
   },
   "devDependencies": {
     "serve": "^14.2.4"
