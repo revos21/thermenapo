@@ -11,9 +11,11 @@
  */
 import { cp, mkdir, readFile, rm, writeFile, access } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { injectEnv } from "./inject-env.mjs";
 
-const ROOT = process.cwd();
+// unabhängig vom aktuellen Verzeichnis: Projektwurzel = Ordner über scripts/
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
 
 // Alles, was öffentlich ausgeliefert wird. Neue Seiten/Ordner hier eintragen.
@@ -71,7 +73,6 @@ async function main() {
   for (const entry of PUBLIC_ENTRIES) {
     const src = path.join(ROOT, entry);
     if (!(await exists(src))) {
-      if (entry === "llms.txt") continue; // optional
       throw new Error(`build: fehlt: ${entry}`);
     }
     await cp(src, path.join(DIST, entry), {

@@ -6077,3 +6077,131 @@
     padding: 0 18px 16px;
   }
 }
+
+/* ------------------------------------------------------------------
+   Übergänge: Seitenkopf der Unterseiten läuft auf Desktop weich in den
+   ersten Abschnitt aus (mobil übernimmt das die bestehende ::after-Regel).
+   ------------------------------------------------------------------ */
+@media (min-width: 769px) {
+  .hero.page-hero:not(.hero-reference)::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 140px;
+    pointer-events: none;
+    z-index: 0;
+    background: linear-gradient(to bottom, rgba(251, 248, 243, 0) 0%, rgba(251, 248, 243, 0.65) 55%, #fbf8f3 100%);
+  }
+
+  .hero.page-hero:not(.hero-reference) > .hero-inner,
+  .hero.page-hero:not(.hero-reference) > .section-inner {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* Übergänge zwischen Abschnitten: der folgende Abschnitt nimmt oben die (gemessene)
+   Endfarbe des vorherigen auf und blendet sie weich aus – keine harten Kanten mehr. */
+.announcement-section + .services.services-feature {
+  background:
+    linear-gradient(to bottom, #eae5dc 0, rgba(234, 229, 220, 0) 170px),
+    radial-gradient(circle at 22% 26%, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0) 48%),
+    radial-gradient(circle at 82% 84%, rgba(223, 217, 204, 0.12), rgba(223, 217, 204, 0) 52%),
+    linear-gradient(to bottom, #f6f2eb 0%, #f1ece4 100%);
+}
+
+.services.services-feature + .health-focus.categories-showcase {
+  background:
+    linear-gradient(to bottom, #e9e3d9 0, rgba(233, 227, 217, 0) 190px),
+    radial-gradient(circle at 16% 16%, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 54%),
+    linear-gradient(to bottom, #fbf8f3 0%, #f6f2eb 100%);
+}
+
+.services.topics-section + .trust {
+  border-top: 0;
+  background:
+    linear-gradient(to bottom, #f0ece4 0, rgba(240, 236, 228, 0) 190px),
+    linear-gradient(180deg, var(--accent-soft-muted) 0%, var(--accent-warm-soft) 100%);
+}
+
+.section-botanical.section-tone-a:not(.team-grid-section) + .section-botanical.section-tone-b {
+  background:
+    linear-gradient(to bottom, #f1ece4 0, rgba(241, 236, 228, 0) 170px),
+    radial-gradient(circle at 16% 16%, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 54%),
+    linear-gradient(to bottom, #fbf8f3 0%, #f6f2eb 100%);
+}
+
+/* Team: Rasterende ist nur in Tablet-Breite dunkler */
+@media (min-width: 700px) and (max-width: 1023px) {
+  .team-grid-section + .section-botanical.section-tone-b {
+    background:
+      linear-gradient(to bottom, #f1ece3 0, rgba(241, 236, 227, 0) 170px),
+      radial-gradient(circle at 16% 16%, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 54%),
+      linear-gradient(to bottom, #fbf8f3 0%, #f6f2eb 100%);
+  }
+}
+
+/* Haze-Ebenen: Verlauf endet innerhalb der Box (closest-side, Stopps ×√2 skaliert,
+   damit das Innere gleich bleibt) → keine sichtbaren Kastenkanten an den Rändern. */
+.quick-info.utility-ribbon .homogeneous-haze-left,
+.trust .homogeneous-haze-left,
+.thermen-region .homogeneous-haze-left {
+  background: radial-gradient(ellipse closest-side at center, rgba(255,255,255,0.22), rgba(255,255,255,0.07) 93%, transparent 100%);
+}
+
+.quick-info.utility-ribbon .homogeneous-haze-right,
+.trust .homogeneous-haze-right,
+.thermen-region .homogeneous-haze-right {
+  background: radial-gradient(ellipse closest-side at center, rgba(255,255,255,0.2), rgba(255,255,255,0.06) 96%, transparent 100%);
+}
+
+.services.services-feature .services-herb-haze-left {
+  background: radial-gradient(ellipse closest-side at center, rgba(255,255,255,0.32), rgba(255,255,255,0.1) 82%, transparent 100%);
+}
+
+.services.services-feature .services-herb-haze-right {
+  background: radial-gradient(ellipse closest-side at center, rgba(255,255,255,0.3), rgba(255,255,255,0.09) 85%, transparent 100%);
+}
+
+.section-botanical .botanical-haze-top-left {
+  background: radial-gradient(ellipse closest-side at center, rgba(255,255,255,0.28), rgba(255,255,255,0.08) 88%, transparent 100%);
+}
+
+.section-botanical .botanical-haze-top-right {
+  background: radial-gradient(ellipse closest-side at center, rgba(255,255,255,0.24), rgba(255,255,255,0.07) 90%, transparent 100%);
+}
+
+/* Startseite 600–768 px: Titel hat max-width 560px → mittig ausrichten wie Kicker und Text */
+@media (max-width: 768px) {
+  .hero.hero-reference .hero-title {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Skip-Link (WCAG 2.4.1): erst bei Tastaturfokus sichtbar */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 10000;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-dark);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}

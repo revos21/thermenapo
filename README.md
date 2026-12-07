@@ -10,7 +10,18 @@ thermen-apotheke/
 ├── css/
 │   └── styles.css             # Globale Styles
 ├── js/
-│   └── script.js              # Menü, Scroll-Reveal, Hero-Animation
+│   ├── script.js              # Menü, Scroll-Reveal, Karte, Promo-Pop-up
+│   ├── season.js              # Saisongruß (Advent/Weihnachten/Neujahr, jährlich automatisch)
+│   ├── consent.js             # Cookie-Einstellungen (CookieConsent v3, Kategorien, Texte)
+│   ├── analytics.js           # PostHog-Statistik – lädt nur nach Einwilligung
+│   └── vendor/                # CookieConsent 3.3.1 (MIT), lokal statt CDN
+├── scripts/
+│   ├── build.mjs              # Build nach dist/ (Netlify)
+│   ├── inject-env.mjs         # Shop-URL in dist/ einsetzen
+│   ├── test-season.mjs        # npm test – prüft die Saison-Zeiträume 2026–2035
+│   └── tag-ai-images.mjs      # KI-Kennzeichnung in Bild-Metadaten (IPTC/XMP)
+├── assets/images/og/          # Vorschaubild für Social Media/KI-Suche (1200×630)
+├── robots.txt · sitemap.xml · llms.txt
 ├── content/
 │   ├── site.json              # Brand, Kontakt, Navigation
 │   └── pages/                 # Seitentexte (JSON, Quelle für Redaktion)
@@ -49,33 +60,39 @@ thermen-apotheke/
 │   └── index.html
 ├── ANLEITUNG.md
 ├── ROUTES.md                  # Route → Seitentitel → CTA (Übersicht)
-└── README.md
+├── README.md
+└── dist/                      # Build-Ergebnis (nicht im Git, wird von Netlify ausgeliefert)
 ```
 
 ## Lokal ansehen
 
-- **Ohne Server:** `index.html` im Browser öffnen (Doppelklick). Relative Links funktionieren; Startseite von Unterordnern aus mit `../` korrekt verlinkt.
-- **Mit Server (empfohlen für alle Links):**
-  ```bash
-  cd thermen-apotheke
-  npx serve
-  ```
-  Dann im Browser **http://localhost:3000** aufrufen.
+```bash
+npm install          # einmalig (serve)
+npm run preview      # baut dist/ und startet http://localhost:3000
+npm test             # Saisongruß-Zeiträume prüfen
+```
+
+`npm run dev` zeigt die Quelldateien direkt an (ohne Build). Für alles, was Umgebungswerte braucht
+(Shop-URL, Statistik), `npm run preview` bzw. `POSTHOG_PROJECT_KEY=phc_… npm run preview` verwenden.
 
 ## Auf GitHub & Server deployen
 
-1. **Repository anlegen:** Projekt auf GitHub pushen (z. B. `username/thermen-apotheke`).
-2. **GitHub Pages (optional):**
-   - Settings → Pages → Source: Deploy from a branch.
-   - Branch: `main` (oder `master`), Ordner: `/ (root)`.
-   - Wenn die Seite unter `username.github.io/thermen-apotheke` liegt, ggf. im HTML `<base href="/thermen-apotheke/">` setzen oder Subpath in den Links berücksichtigen.
-3. **Eigener Server:** Projektordner per FTP/SSH hochladen und Document Root auf den Projektordner zeigen. Apache/nginx liefern `index.html` für `/` und für `/ueber-uns/` die Datei `ueber-uns/index.html` aus.
+1. **Repository:** Projekt auf GitHub pushen; `dist/`, `node_modules/` und `.env*` sind per `.gitignore` ausgeschlossen.
+2. **Empfohlen: Netlify** (siehe unten) – dort laufen Build, Sicherheits-Header, Statistik-Proxy und Formular.
+3. **Eigener Server (nur falls nötig):** `npm run build` und den Inhalt von `dist/` hochladen. Dann müssen die
+   Header aus [netlify.toml](netlify.toml), der Proxy `/ingest` → `eu.i.posthog.com` und die Weiterleitungen in der
+   Serverkonfiguration nachgebaut werden – sonst Statistik ohne Proxy/CSP nicht betreiben.
 
 ## Deploy auf Netlify (automatisch)
 
 - Das Projekt enthält eine `netlify.toml` im Root.
 - Nach dem Verbinden des Repos mit Netlify startet jeder Push auf den verbundenen Branch automatisch ein Deploy.
-- Publish-Ordner ist die Projektwurzel (`.`), da es eine statische Multi-Page-Website ist.
+- Build-Befehl `node scripts/build.mjs`, Publish-Ordner **`dist/`**. Ausgeliefert werden nur öffentliche Dateien
+  (Liste `PUBLIC_ENTRIES` in [scripts/build.mjs](scripts/build.mjs)) – Quellen, Doku, `node_modules/`, `frontend/` bleiben privat.
+  **Neue Seite/Ordner → dort eintragen**, sonst fehlt sie online (der Build bricht bei fehlenden Einträgen ab).
+- Sicherheits-Header (CSP, HSTS, Permissions-Policy …) stehen in [netlify.toml](netlify.toml). Die CSP erlaubt nur eigene
+  Skripte/Styles/Verbindungen und Google Maps als Frame. **Neue externe Dienste (Skripte, iframes, APIs) müssen dort
+  ergänzt werden** – und brauchen meist auch eine Consent-Kategorie.
 
 ### Netlify Forms (Kontaktformular)
 
@@ -93,6 +110,7 @@ thermen-apotheke/
 | `CONTACT_TO_EMAIL` | Empfänger (Microsoft-365-Postfach der Apo) | `office@thermen-apo.at` |
 | `CONTACT_FROM_EMAIL` | Absender (Domain muss in Resend verifiziert sein) | `kontakt@ihre-domain.at` |
 | `PARTNER_SHOP_URL` | Ziel-URL für `/webshop/`-Redirect | `https://partner-apotheke.at/shop` |
+| `POSTHOG_PROJECT_KEY` | Statistik (PostHog Cloud EU), leer = Statistik aus | `phc_…` |
 
 #### Einrichtung (Reihenfolge)
 
@@ -116,10 +134,10 @@ Auf allen Produktseiten ist der Button **„Produkte im Online-Shop“** dauerha
 
 - `PARTNER_SHOP_URL` – vollständige URL zum externen Shop (z. B. `https://partner-apotheke.at/shop`)
 
-Das Build-Script [scripts/inject-env.mjs](scripts/inject-env.mjs) macht beim Netlify-Build drei Dinge:
+Das Build-Script [scripts/inject-env.mjs](scripts/inject-env.mjs) macht beim Build (in `dist/`, die Quellen bleiben unverändert) drei Dinge:
 
 1. [`_redirects`](_redirects) mit erzwungenem Redirect `302!` (`/webshop/` → Partner-URL)
-2. [webshop/index.html](webshop/index.html) – Meta-Refresh und JavaScript-Fallback auf die Partner-URL
+2. [webshop/index.html](webshop/index.html) – Meta-Refresh auf die Partner-URL (kein Inline-Skript, CSP-konform)
 3. Shop-Buttons in 11 Seiten – bei gesetzter Variable direkt `href="https://…"` statt `/webshop/`
 
 **Netlify einrichten**
@@ -143,16 +161,79 @@ Ohne gesetzte Variable: `/webshop/` → `/kontakt/`, Buttons bleiben auf `/websh
 Lokal testen:
 
 ```bash
-PARTNER_SHOP_URL="https://example.com/shop" node scripts/inject-env.mjs
-git checkout -- index.html ueber-uns/index.html leistungen/index.html team/index.html kontakt/index.html produkte/index.html produkte/kosmetik/index.html produkte/aromatherapie/index.html produkte/naturprodukte/index.html produkte/homoeopathie/index.html produkte/immunsystemstaerkung/index.html webshop/index.html
+PARTNER_SHOP_URL="https://example.com/shop" npm run preview
 ```
 
-Für lokale Redirects am besten `netlify dev` nutzen; mit `npx serve` ohne vorheriges `inject-env` bleibt die Fallback-Seite unter [webshop/index.html](webshop/index.html).
+Für lokale Redirects (`_redirects`) am besten `netlify dev` nutzen.
+
+## Cookie-Einstellungen und Statistik (PostHog)
+
+**Rechtsrahmen:** § 165 Abs. 3 TKG 2021, DSGVO Art. 6/7. Erste Ebene mit gleichwertigem „Alle akzeptieren“ und
+„Alle ablehnen“ (Praxis von DSB/BVwG), nichts vorausgewählt, Widerruf über „Cookie-Einstellungen“ im Footer.
+
+- Konfiguration und Texte: [js/consent.js](js/consent.js). Kategorien: *notwendig*, *Statistik* (PostHog), *Externe Medien* (Google Maps).
+- **Neuer Dienst oder neue Kategorie → `REVISION` erhöhen** (alle werden neu gefragt) und
+  [Datenschutzerklärung](datenschutz/index.html) inkl. Cookie-Tabelle anpassen.
+- [js/analytics.js](js/analytics.js) lädt PostHog erst nach Einwilligung, über den eigenen Proxy `/ingest`
+  (Weiterleitung in [netlify.toml](netlify.toml)) → keine Drittanbieter-Requests im Browser.
+  Keine Sitzungsaufzeichnung, keine Formularinhalte, keine Personenprofile. Widerruf löscht alle `ph_*`-Einträge.
+- Eigene Events: `anruf_klick`, `email_klick`, `route_klick`, `nachtdienst_klick`, `shop_klick`, `karte_geladen`,
+  `promo_aktion`, `gruss_geschlossen`, `kontaktformular_gesendet`, `ki_besuch` (Eigenschaft `ki_quelle`:
+  chatgpt, perplexity, gemini, copilot, claude …).
+
+**PostHog einrichten (einmalig, vor dem Livegang):**
+
+1. Konto auf **https://eu.posthog.com** anlegen (EU-Region, Frankfurt) – nicht us.posthog.com.
+2. IP-Erfassung **aus**: *Settings → Organization → General → IP data capture default* und im Projekt prüfen
+   (bei EU-Projekten Standard).
+3. Auftragsverarbeitungsvertrag (DPA) über **https://posthog.com/dpa** abschließen und ablegen.
+4. Datenaufbewahrung **höchstens 12 Monate** (so steht es in der Datenschutzerklärung; im Gratis-Plan 1 Jahr –
+   bei Planwechsel prüfen).
+5. *Project API Key* (`phc_…`) als `POSTHOG_PROJECT_KEY` in Netlify setzen → neu deployen.
+   Deploy-Log: `build: Statistik aktiv (PostHog EU).`
+6. Test: Seite mit `?utm_source=chatgpt.com` öffnen, „Alle akzeptieren“ → in PostHog unter *Activity* erscheinen
+   `$pageview` und `ki_besuch`. Danach „Cookie-Einstellungen → Alle ablehnen“ → keine weiteren Events.
+
+## Saisongruß (Advent, Weihnachten, Neujahr)
+
+Läuft **jedes Jahr automatisch** (Zeitzone Europe/Vienna), Konfiguration oben in [js/season.js](js/season.js):
+
+| Phase | Zeitraum | Text |
+|---|---|---|
+| Advent | 1. Adventsonntag (berechnet) – 19.12. | Eine besinnliche Adventszeit |
+| Weihnachten | 20.12. – 28.12. | Frohe Weihnachten |
+| Neujahr | 29.12. – 6.1. | Happy New Year! (mit Jahreszahl) |
+
+- Vorschau: `?saison=advent|weihnachten|neujahr|aus` oder `?saison-datum=2027-12-24`.
+- Optional Feiertags-Öffnungszeiten: `holidayNote` in der Konfiguration setzen.
+- Nach Änderungen: `npm test`.
+
+## KI-Kennzeichnung (AI Act Art. 50)
+
+- KI-bearbeitete/-generierte Bilder tragen sichtbar ein Badge (`<span class="ai-badge">…KI bearbeitet|generiert</span>`
+  im Container `.ai-media`) und den Zusatz „(Foto mit KI bearbeitet)“ im Alt-Text. Übersicht im
+  [Impressum](impressum/index.html#ki-einsatz) („Einsatz von Künstlicher Intelligenz“).
+- Maschinenlesbar: `npm run tag-ai-images` schreibt IPTC `DigitalSourceType` in alle WebP-Varianten (benötigt `exiftool`).
+- **Neues KI-Bild?** Badge + Alt-Text ergänzen, in [scripts/tag-ai-images.mjs](scripts/tag-ai-images.mjs) eintragen,
+  Impressum-Liste ergänzen. Ersetzte Bilder mit echten Fotos: Badge entfernen.
+
+## GEO / lokale Sichtbarkeit (Google & KI-Suche)
+
+- [robots.txt](robots.txt) erlaubt Such- und KI-Crawler ausdrücklich; [llms.txt](llms.txt) ist ein Kurzprofil für KI-Assistenten.
+- Strukturierte Daten (JSON-LD) im `<head>` jeder Seite, Apotheke immer mit `@id` `https://thermen-apo.at/#pharmacy`.
+  FAQ-Bereiche auf Start- und Leistungsseite haben ein passendes `FAQPage`-Schema – **sichtbaren Text und Schema
+  immer gemeinsam ändern**.
+- **Bei Änderungen an Öffnungszeiten, Telefon oder Leistungen** gemeinsam anpassen: Seiten-HTML, JSON-LD
+  (`openingHoursSpecification`), FAQ, [llms.txt](llms.txt), Footer, Vorschaubild (`assets/images/og/`), Google-Unternehmensprofil.
+- „Fachlich geprüft … Stand“ auf Leistungs-/Produktseiten sowie `lastReviewed`/`dateModified` und `<lastmod>` in der
+  [sitemap.xml](sitemap.xml) bei inhaltlichen Änderungen aktualisieren.
 
 ## Rechtliches
 
 - **Impressum:** Inhalt unter `content/pages/impressum.json` bzw. `impressum/index.html` – bei Änderungen beide anpassen oder nur HTML pflegen.
-- **Datenschutz:** Strukturierte DSGVO-Erklärung in `datenschutz/index.html`; abschließende Prüfung durch Rechtsberater empfohlen.
+- **Datenschutz:** Strukturierte DSGVO-Erklärung in `datenschutz/index.html` (inkl. Cookie-Tabelle, PostHog, Google Maps); abschließende Prüfung durch Rechtsberater empfohlen.
+- **Gesundheitsaussagen:** Nur zugelassene Claims der EU-Liste (HCVO 1924/2006) im exakten Wortlaut; keine Laienwerbung
+  mit Anwendungsgebieten für registrierte Homöopathika (AMG § 50a/§ 51); keine Superlative/Garantien (UWG).
 
 ## Kontaktdaten (zentral)
 
