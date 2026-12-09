@@ -187,16 +187,41 @@ Für lokale Redirects (`_redirects`) am besten `netlify dev` nutzen.
 
 **PostHog einrichten (einmalig, vor dem Livegang):**
 
-1. Konto auf **https://eu.posthog.com** anlegen (EU-Region, Frankfurt) – nicht us.posthog.com.
-2. IP-Erfassung **aus**: *Settings → Organization → General → IP data capture default* und im Projekt prüfen
-   (bei EU-Projekten Standard).
-3. Auftragsverarbeitungsvertrag (DPA) über **https://posthog.com/dpa** abschließen und ablegen.
-4. Datenaufbewahrung **höchstens 12 Monate** (so steht es in der Datenschutzerklärung; im Gratis-Plan 1 Jahr –
-   bei Planwechsel prüfen).
-5. *Project API Key* (`phc_…`) als `POSTHOG_PROJECT_KEY` in Netlify setzen → neu deployen.
-   Deploy-Log: `build: Statistik aktiv (PostHog EU).`
-6. Test: Seite mit `?utm_source=chatgpt.com` öffnen, „Alle akzeptieren“ → in PostHog unter *Activity* erscheinen
-   `$pageview` und `ki_besuch`. Danach „Cookie-Einstellungen → Alle ablehnen“ → keine weiteren Events.
+Die Datenschutzerklärung (Abschnitt 8) verspricht: EU-Server, keine gespeicherte IP, keine Sitzungsaufzeichnung,
+Löschung nach 12 Monaten. Die Projekt-Einstellungen müssen genau dazu passen.
+
+1. **Region prüfen:** Die Adresse im Browser muss **eu.posthog.com** sein (Frankfurt). Bei us.posthog.com bzw.
+   app.posthog.com eine neue Organisation in der EU-Region anlegen – Projekte lassen sich nicht verschieben.
+2. **IP nicht speichern:** *Settings → Project → IP data capture* → **Discard client IP data** an
+   (bei EU-Organisationen Standard; trotzdem prüfen). PostHog nutzt die IP dann nur kurz für Standort/Bot-Erkennung.
+3. **Nichts Zusätzliches aufzeichnen** (Projekt-Einstellungen): **Session replay aus**, **Surveys aus**,
+   **Exception autocapture aus**. **Autocapture** und **Heatmaps** dürfen an bleiben (beides steht in der Erklärung).
+4. **Speicherdauer:** Gratis-Plan = 1 Jahr, passt. Bei Wechsel auf einen bezahlten Plan die
+   Event-Aufbewahrung auf **1 Jahr** stellen (Standard dort 2 Jahre).
+5. **Auftragsverarbeitungsvertrag:** über **https://posthog.com/dpa** mit den Firmendaten der KG abschließen,
+   PDF ablegen (Nachweispflicht).
+6. **Testdaten ausblenden:** *Settings → Project → Internal & test account filters* → Filter
+   `$host` *does not contain* `netlify.app` und `$host` *does not contain* `localhost`; „standardmäßig anwenden“ an.
+7. *Optional, für die Heatmap-Ansicht:* *Toolbar → Authorized URLs* → `https://thermen-apo.at` eintragen.
+8. **Schlüssel holen:** *Settings → Project → General* → **Project token** (beginnt mit `phc_`).
+   Nicht den *Personal API key* (`phx_…`) verwenden – der ist geheim und gehört nie in die Website.
+
+**In Netlify eintragen** (*Site configuration → Environment variables → Add a variable*):
+
+| Feld | Wert |
+|---|---|
+| Key | `POSTHOG_PROJECT_KEY` |
+| Value | der `phc_…`-Token, für *Production* und *Deploy Previews* |
+| „Contains secret values“ | **nicht** anhaken – der Token ist bewusst öffentlich (steht im ausgelieferten JS); als „secret“ markiert würde der Secret-Scan den Build abbrechen |
+
+Danach neu bauen (*Deploys → Trigger deploy*). Im Deploy-Log muss `build: Statistik aktiv (PostHog EU).` stehen.
+Bricht der Build wegen *secrets scanning / smart detection* ab: Variable `SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES`
+mit dem `phc_…`-Token als Wert anlegen. Der Schlüssel gehört **nicht** ins Git-Repo.
+
+**Test** (Deploy Preview oder live, privates Fenster): Seite mit `?utm_source=chatgpt.com` öffnen →
+„Alle akzeptieren“ → in PostHog unter *Activity* erscheinen `$pageview` und `ki_besuch` (ohne Eigenschaft `$ip`).
+Im Browser (Entwicklertools → Netzwerk) gehen alle Anfragen an `/ingest/…` der eigenen Domain, keine an posthog.com.
+Danach „Cookie-Einstellungen → Alle ablehnen“ → keine weiteren Events.
 
 ## Saisongruß (Advent, Weihnachten, Neujahr)
 

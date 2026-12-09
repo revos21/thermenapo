@@ -43,7 +43,7 @@
       },
       {
         "title": "Webanalyse mit PostHog",
-        "body": "Nur mit Einwilligung; PostHog, Inc. (USA), PostHog Cloud EU Frankfurt, Proxy über eigene Domain; Seitenaufrufe, Klicks, Heatmaps, KI-Herkunft; keine Formularinhalte, keine Sitzungsaufzeichnung, keine IP; § 165 Abs. 3 TKG + Art. 6 Abs. 1 lit. a DSGVO; Cookie 6 Monate, Daten max. 12 Monate"
+        "body": "Nur mit Einwilligung; PostHog, Inc. (USA), PostHog Cloud EU Frankfurt, Proxy über eigene Domain; Seitenaufrufe, Klicks, Heatmaps, KI-Herkunft; keine Formularinhalte, keine Sitzungsaufzeichnung; IP nicht gespeichert (nur kurz für ungefähren Standort und Bot-Erkennung); § 165 Abs. 3 TKG + Art. 6 Abs. 1 lit. a DSGVO; Cookie 6 Monate, Daten max. 12 Monate"
       },
       {
         "title": "Google Maps",
@@ -63,7 +63,7 @@
       },
       {
         "title": "Speicherdauer",
-        "body": "Logfiles, Kontaktanfragen, Netlify Forms, PostHog max. 12 Monate, ta_consent 6 Monate, Einwilligungsnachweise"
+        "body": "Logfiles, Kontaktanfragen, Netlify Forms, PostHog 12 Monate, ta_consent 6 Monate, Einwilligungsnachweise"
       },
       {
         "title": "Datensicherheit",
