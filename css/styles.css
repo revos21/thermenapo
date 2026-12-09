@@ -5708,6 +5708,7 @@
     .season-ribbon-sub {
       font-size: 0.75rem;
       letter-spacing: 0.02em;
+      text-wrap: balance;
     }
 
     .season-anise {

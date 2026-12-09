@@ -29,7 +29,8 @@
       },
       neujahr: {
         title: 'Happy New Year!',
-        text: 'Alles Gute und vor allem Gesundheit für {jahr} – Ihr Team der Thermen Apotheke'
+        //   = geschütztes Leerzeichen: „für 2027 –“ bleibt beim Zeilenumbruch zusammen
+        text: 'Alles Gute und vor allem Gesundheit für {jahr} – Ihr Team der Thermen Apotheke'
       }
     },
     /* Optional: Hinweis auf Feiertags-Öffnungszeiten, z. B.
@@ -179,9 +180,13 @@
     function remove() {
       if (ribbon.parentNode) ribbon.parentNode.removeChild(ribbon);
       if (main) {
-        main.setAttribute('tabindex', '-1');
+        // <main> hat für den Skip-Link bereits tabindex="-1" → nur entfernen, was hier gesetzt wurde
+        var addedTabindex = !main.hasAttribute('tabindex');
+        if (addedTabindex) main.setAttribute('tabindex', '-1');
         main.focus({ preventScroll: true });
-        main.addEventListener('blur', function () { main.removeAttribute('tabindex'); }, { once: true });
+        if (addedTabindex) {
+          main.addEventListener('blur', function () { main.removeAttribute('tabindex'); }, { once: true });
+        }
       }
     }
     if (reduce) { remove(); return; }
