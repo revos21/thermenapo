@@ -210,12 +210,16 @@ Läuft **jedes Jahr automatisch** (Zeitzone Europe/Vienna), Konfiguration oben i
 
 ## KI-Kennzeichnung (AI Act Art. 50)
 
-- KI-bearbeitete/-generierte Bilder tragen sichtbar ein Badge (`<span class="ai-badge">…KI bearbeitet|generiert</span>`
-  im Container `.ai-media`) und den Zusatz „(Foto mit KI bearbeitet)“ im Alt-Text. Übersicht im
-  [Impressum](impressum/index.html#ki-einsatz) („Einsatz von Künstlicher Intelligenz“).
+- **Sichtbares Label nur bei „Deepfakes“** (Art. 50 Abs. 4): Bilder, die vollständig mit KI erzeugt oder inhaltlich
+  täuschend verändert wurden. Derzeit nur das Symbolbild Immunsystem (`ApoImmunsystem`): Badge
+  `<span class="ai-badge ai-badge--generated">…KI generiert</span>` im Container `.ai-media` und „(mit KI generiert)“ im Alt-Text.
+- **Rein stilistisch bearbeitete echte Fotos** (Team, Außenansicht, Verkaufsraum – Licht, Farben, Bildwirkung; Inhalt
+  unverändert) sind keine Deepfakes und tragen kein Label. Sie werden nur im
+  [Impressum](impressum/index.html#ki-einsatz) („Einsatz von Künstlicher Intelligenz“) und in den Bild-Metadaten erwähnt.
 - Maschinenlesbar: `npm run tag-ai-images` schreibt IPTC `DigitalSourceType` in alle WebP-Varianten (benötigt `exiftool`).
-- **Neues KI-Bild?** Badge + Alt-Text ergänzen, in [scripts/tag-ai-images.mjs](scripts/tag-ai-images.mjs) eintragen,
-  Impressum-Liste ergänzen. Ersetzte Bilder mit echten Fotos: Badge entfernen.
+- **Neues KI-Bild?** Entscheidend ist, ob es echt wirken könnte, aber nicht der Wirklichkeit entspricht
+  (neu erzeugt, Personen/Gegenstände hinzugefügt, entfernt oder verändert) → Badge + Alt-Text. Nur Licht/Farbe/Retusche
+  → kein Badge. In beiden Fällen in [scripts/tag-ai-images.mjs](scripts/tag-ai-images.mjs) eintragen und die Impressum-Liste prüfen.
 
 ## GEO / lokale Sichtbarkeit (Google & KI-Suche)
 

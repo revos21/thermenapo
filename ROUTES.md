@@ -4,7 +4,7 @@
 |-------|----|-------|-------------|
 | `/` | Ihre Apotheke in Bad Waltersdorf | Startseite: Hero, Öffnungszeiten, Gesundheitschecks, Leistungen, Schwerpunkte, Aktuelles, Leitung, **FAQ**, Kontakt & Karte | Kontakt & Anfahrt / Anrufen |
 | `/ueber-uns/` | Ihre Apotheke mit persönlicher Beratung | Philosophie, Team-Teaser, Außenansicht | Kontakt aufnehmen |
-| `/team/` | Unser Team | Team mit Porträts (KI-bearbeitet gekennzeichnet) | Kontakt aufnehmen |
+| `/team/` | Unser Team | Team mit Porträts | Kontakt aufnehmen |
 | `/leistungen/` | Unsere Leistungen | Gesundheitschecks, Kosmetik & Fußpflege, Beratung, **FAQ** | Beratung anfragen |
 | `/produkte/` | Unsere Produktwelt | Übersicht der Sortimentsbereiche (Homöopathie-Teaser derzeit ausgeblendet) | Individuelle Empfehlung |
 | `/produkte/immunsystemstaerkung/` | Rund um Ihr Immunsystem | Vitamine/Mineralstoffe mit zugelassenen Claims | Jetzt beraten lassen |

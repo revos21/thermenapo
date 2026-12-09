@@ -10,7 +10,8 @@
  * Aufruf:        node scripts/tag-ai-images.mjs        (nach jeder neuen WebP-Erzeugung erneut ausführen)
  * Prüfen:        exiftool -XMP-iptcExt:DigitalSourceType assets/images/team/*.webp
  *
- * Neue KI-Bilder hier eintragen UND im HTML mit .ai-badge kennzeichnen (siehe README, Abschnitt KI-Kennzeichnung).
+ * Neue KI-Bilder hier eintragen. Ein sichtbares .ai-badge im HTML nur bei KI-generierten oder inhaltlich
+ * täuschend veränderten Bildern; rein stilistisch bearbeitete Fotos ohne Badge (README, Abschnitt KI-Kennzeichnung).
  */
 import { execFileSync } from "node:child_process";
 import { readdirSync } from "node:fs";
@@ -18,7 +19,7 @@ import path from "node:path";
 
 const IPTC = "http://cv.iptc.org/newscodes/digitalsourcetype/";
 const SOURCE_TYPE = {
-  // echtes Foto, mit generativer KI bearbeitet
+  // echtes Foto, mit generativer KI (stilistisch) bearbeitet
   modified: `${IPTC}compositeWithTrainedAlgorithmicMedia`,
   // vollständig mit generativer KI erzeugt
   generated: `${IPTC}trainedAlgorithmicMedia`,
