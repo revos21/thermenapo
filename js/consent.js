@@ -18,14 +18,88 @@
   var cc = w.CookieConsent;
   if (!cc) return;
 
+  var d = w.document;
   var REVISION = 1;
+  var CONSENT_COOKIE = 'ta_consent';
 
   function apply() {
     var analytics = w.TAAnalytics;
-    if (!analytics) return;
-    if (cc.acceptedCategory('analytics')) analytics.enable();
-    else analytics.disable();
+    if (analytics) {
+      if (cc.acceptedCategory('analytics')) analytics.enable();
+      else analytics.disable();
+    }
+    afterDecision();
   }
+
+  /* ---- Entscheidung über Seiten und Tabs hinweg synchron halten ----
+     Ändert sich die Entscheidung außerhalb dieser Seite, liefe hier sonst der alte Stand weiter:
+     - Zurück-Button: Der Browser holt die vorige Seite samt laufendem PostHog/Karte aus dem
+       Zurück-Cache (bfcache), obwohl inzwischen auf einer anderen Seite widerrufen wurde.
+     - Zweiter Tab: Widerruf in Tab B, Tab A trackt weiter (z. B. „Seite verlassen“-Event).
+     Dann Statistik sofort stoppen und die Seite mit dem aktuellen Stand neu laden – außer der
+     Besucher hat gerade etwas in ein Formular eingegeben (Eingaben gehen nicht verloren; der
+     Rest wird beim nächsten Seitenaufruf angewendet). */
+  var seenConsent = null;
+  var channel = null;
+
+  function readConsentCookie() {
+    var m = d.cookie.match(new RegExp('(?:^|;\\s*)' + CONSENT_COOKIE + '=([^;]*)'));
+    return m ? m[1] : '';
+  }
+
+  function cookieAllowsAnalytics(raw) {
+    try { return JSON.parse(decodeURIComponent(raw)).categories.indexOf('analytics') !== -1; } catch (e) { return false; }
+  }
+
+  function hasFormInput() {
+    var fields = d.querySelectorAll('form input:not([type=hidden]):not([name=bot-field]), form textarea');
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      if ((f.type === 'checkbox' || f.type === 'radio') ? f.checked !== f.defaultChecked : f.value !== f.defaultValue) return true;
+    }
+    return false;
+  }
+
+  function syncWithStoredDecision() {
+    var now = readConsentCookie();
+    if (seenConsent === null || now === seenConsent) return;
+    seenConsent = now;
+    if (!cookieAllowsAnalytics(now) && w.TAAnalytics) w.TAAnalytics.disable();
+    if (!hasFormInput()) w.location.reload();
+  }
+
+  function afterDecision() {
+    var previous = seenConsent;
+    seenConsent = readConsentCookie();
+    // Andere offene Tabs informieren (nur ein Signal zwischen Tabs, es wird nichts gespeichert)
+    if (channel && previous !== null && previous !== seenConsent) {
+      try { channel.postMessage('consent-changed'); } catch (e) { /* ignorieren */ }
+    }
+  }
+
+  // Prüffunktion für PostHog (before_send in js/analytics.js): Statistik nur, solange das
+  // gespeicherte Cookie sie erlaubt
+  if (w.TAAnalytics && w.TAAnalytics.setConsentCheck) {
+    w.TAAnalytics.setConsentCheck(function () { return cookieAllowsAnalytics(readConsentCookie()); });
+  }
+
+  // Widerruf von „Externe Medien“: Seite neu laden, damit die Karte verschwindet. Bewusst selbst
+  // und leicht verzögert (statt autoClear.reloadPage), damit die Nachricht an andere Tabs vorher
+  // sicher zugestellt wird.
+  function onChange(detail) {
+    apply();
+    var changed = (detail && detail.changedCategories) || [];
+    if (changed.indexOf('external') !== -1 && !cc.acceptedCategory('external')) {
+      w.setTimeout(function () { w.location.reload(); }, 250);
+    }
+  }
+
+  try {
+    channel = new BroadcastChannel('ta-consent');
+    channel.onmessage = syncWithStoredDecision;
+  } catch (e) { channel = null; }
+  w.addEventListener('pageshow', function (e) { if (e.persisted) syncWithStoredDecision(); });
+  d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'visible') syncWithStoredDecision(); });
 
   var statsConfigured = !!(w.TAAnalytics && w.TAAnalytics.isConfigured());
 
@@ -73,7 +147,7 @@
       external: {
         autoClear: {
           cookies: [],
-          reloadPage: true
+          reloadPage: false // Neuladen übernimmt onChange (verzögert, siehe oben)
         },
         services: {
           googlemaps: { label: 'Google Maps – Kartenansicht' }
@@ -82,7 +156,7 @@
     },
 
     onConsent: apply,
-    onChange: apply,
+    onChange: onChange,
 
     language: {
       default: 'de',
@@ -126,7 +200,8 @@
                   body: [
                     { name: 'ta_consent (Cookie)', zweck: 'Speichert Ihre Einwilligungsentscheidung', dauer: '6 Monate' },
                     { name: 'season-dismissed-… (lokaler Speicher)', zweck: 'Merkt sich, dass Sie den Saisongruß ausgeblendet haben', dauer: 'bis zur Löschung im Browser' },
-                    { name: 'promo-… (lokaler Speicher)', zweck: 'Merkt sich, dass Sie einen Hinweis geschlossen haben', dauer: 'bis zur Löschung im Browser' }
+                    { name: 'promo-… (lokaler Speicher)', zweck: 'Merkt sich, dass Sie einen Hinweis geschlossen haben', dauer: 'bis zur Löschung im Browser' },
+                    { name: '__ph_opt_in_out_… (lokaler Speicher)', zweck: 'Nur nach einem Widerruf: verhindert, dass die gerade geöffnete Seite noch Statistikdaten sendet; enthält keine Kennung', dauer: 'bis zum nächsten Seitenaufruf' }
                   ]
                 }
               },
@@ -167,4 +242,7 @@
       }
     }
   });
+
+  // Stand beim Laden merken (auch „noch keine Entscheidung“), falls onConsent nicht ausgelöst wurde
+  if (seenConsent === null) seenConsent = readConsentCookie();
 })(window);

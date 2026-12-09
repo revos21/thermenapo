@@ -98,6 +98,17 @@
     w.posthog.capture(event, props || {});
   }
 
+  // Letzte Sicherung: PostHog prüft jedes Ereignis (auch automatische wie Seitenwechsel, Klicks,
+  // Heatmap, „Seite verlassen“) unmittelbar vor dem Erfassen gegen die AKTUELL gespeicherte
+  // Einwilligung (Prüffunktion aus js/consent.js). Greift auch dann, wenn diese Seite vom Widerruf
+  // nichts mitbekommen hat – z. B. in einem anderen Tab oder nach dem Zurück-Button (bfcache).
+  var consentCheck = null;
+  function beforeSend(event) {
+    if (!consentCheck || consentCheck()) return event;
+    w.setTimeout(disable, 0);
+    return null;
+  }
+
   function enable() {
     if (!CONFIGURED) return;
     if (started) {
@@ -121,7 +132,8 @@
       disable_session_recording: true,
       disable_surveys: true,
       advanced_disable_feature_flags: true,
-      mask_all_text: false
+      mask_all_text: false,
+      before_send: beforeSend
     });
 
     var source = detectAiSource();
@@ -211,6 +223,7 @@
     disable: disable,
     capture: capture,
     isConfigured: function () { return CONFIGURED; },
+    setConsentCheck: function (fn) { consentCheck = typeof fn === 'function' ? fn : null; },
     isActive: function () { return started; }
   };
 })(window, document);

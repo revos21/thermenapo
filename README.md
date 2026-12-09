@@ -177,6 +177,10 @@ Für lokale Redirects (`_redirects`) am besten `netlify dev` nutzen.
 - [js/analytics.js](js/analytics.js) lädt PostHog erst nach Einwilligung, über den eigenen Proxy `/ingest`
   (Weiterleitung in [netlify.toml](netlify.toml)) → keine Drittanbieter-Requests im Browser.
   Keine Sitzungsaufzeichnung, keine Formularinhalte, keine Personenprofile. Widerruf löscht alle `ph_*`-Einträge.
+- **Widerruf wirkt überall sofort:** PostHog prüft jedes Ereignis vor dem Erfassen gegen das aktuelle Cookie
+  `ta_consent` (`before_send` in analytics.js). Zusätzlich gleicht consent.js die Entscheidung bei Zurück-Button
+  (bfcache), Tabwechsel und über andere offene Tabs (BroadcastChannel) ab und lädt die Seite neu – außer im
+  Formular wurde schon etwas eingegeben. Bei Änderungen an consent.js/analytics.js diese Fälle mittesten.
 - Eigene Events: `anruf_klick`, `email_klick`, `route_klick`, `nachtdienst_klick`, `shop_klick`, `karte_geladen`,
   `promo_aktion`, `gruss_geschlossen`, `kontaktformular_gesendet`, `ki_besuch` (Eigenschaft `ki_quelle`:
   chatgpt, perplexity, gemini, copilot, claude …).
