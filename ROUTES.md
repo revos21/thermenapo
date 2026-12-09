@@ -16,7 +16,7 @@
 | `/kontakt/hartberg/` | Hochwertige Naturprodukte kaufen bei Hartberg | Regionale Landingpage (derzeit `noindex`) | Kontakt & Anfahrt |
 | `/kontakt/danke/`, `/kontakt/fehler/` | – | Formular-Rückmeldung (`noindex`, in robots.txt gesperrt) | – |
 | `/impressum/` | Impressum | ECG/UGB/MedienG, berufsrechtliche Angaben, **KI-Hinweis** (`#ki-einsatz`) | – |
-| `/datenschutz/` | Datenschutz | DSGVO-Erklärung inkl. Cookie-Tabelle, PostHog, Google Maps | Cookie-Einstellungen öffnen |
+| `/datenschutz/` | Datenschutz | DSGVO-Erklärung inkl. Cookie-Tabelle, Google Maps; PostHog-Abschnitt nur bei aktiver Statistik | Cookie-Einstellungen öffnen |
 | `/webshop/` | – | Weiterleitung zum Partner-Shop (`PARTNER_SHOP_URL`) | – |
 
 **Navigation (alle Seiten):** Start · Über uns · Team · Leistungen · Produkte · Nachtdienst (extern) · Kontakt

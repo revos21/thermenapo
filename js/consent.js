@@ -11,6 +11,9 @@
  *   external  – Google Maps (Kartenansicht, js/script.js)
  *
  * Bei Änderungen an Kategorien/Diensten REVISION erhöhen → alle Besucher werden neu gefragt.
+ * Statistik an/aus: allein über die Netlify-Variable POSTHOG_PROJECT_KEY. Ohne Schlüssel bietet das Banner
+ * keine Statistik an (und die Datenschutzerklärung sagt „keine Webanalyse“, siehe scripts/build.mjs);
+ * beim Ein- oder Ausschalten werden alle Besucher automatisch neu gefragt.
  */
 (function (w) {
   'use strict';
@@ -103,8 +106,9 @@
 
   var statsConfigured = !!(w.TAAnalytics && w.TAAnalytics.isConfigured());
 
-  cc.run({
-    revision: REVISION,
+  var config = {
+    // eigene Versionsnummer je Kombination aus REVISION und Statistik an/aus → Umschalten fragt alle neu
+    revision: REVISION * 2 + (statsConfigured ? 1 : 0),
     hideFromBots: true,
     disablePageInteraction: false,
     autoClearCookies: true,
@@ -166,8 +170,10 @@
             title: 'Ihre Privatsphäre ist uns wichtig',
             description:
               'Wir verwenden technisch notwendige Speicherungen, damit diese Website funktioniert. ' +
-              'Mit Ihrer Einwilligung nutzen wir zusätzlich eine <strong>Statistik</strong> (PostHog, Server in der EU), ' +
-              'um zu verstehen, welche Inhalte hilfreich sind, und laden <strong>Google Maps</strong> für die Kartenansicht. ' +
+              (statsConfigured
+                ? 'Mit Ihrer Einwilligung nutzen wir zusätzlich eine <strong>Statistik</strong> (PostHog, Server in der EU), ' +
+                  'um zu verstehen, welche Inhalte hilfreich sind, und laden <strong>Google Maps</strong> für die Kartenansicht. '
+                : 'Mit Ihrer Einwilligung laden wir zusätzlich <strong>Google Maps</strong> für die Kartenansicht. ') +
               'Sie können Ihre Entscheidung jederzeit über „Cookie-Einstellungen“ im Seitenfuß ändern.',
             acceptAllBtn: 'Alle akzeptieren',
             acceptNecessaryBtn: 'Alle ablehnen',
@@ -211,8 +217,7 @@
                   'Mit PostHog (PostHog, Inc., USA; Datenverarbeitung auf Servern in Frankfurt am Main, EU) erfassen wir pseudonymisiert, ' +
                   'welche Seiten aufgerufen und welche Elemente angeklickt werden (z. B. „Anrufen“ oder „Route planen“) und über welche ' +
                   'Quelle Besucherinnen und Besucher kommen – auch über KI-Assistenten wie ChatGPT. Es werden keine Formularinhalte ' +
-                  'und keine Sitzungsaufzeichnungen erfasst, IP-Adressen werden nicht gespeichert.' +
-                  (statsConfigured ? '' : ' <em>(derzeit nicht aktiv)</em>'),
+                  'und keine Sitzungsaufzeichnungen erfasst, IP-Adressen werden nicht gespeichert.',
                 linkedCategory: 'analytics',
                 cookieTable: {
                   caption: 'Gespeicherte Informationen',
@@ -241,7 +246,20 @@
         }
       }
     }
-  });
+  };
+
+  // Statistik nicht eingerichtet (kein Schlüssel): Kategorie, Abschnitt und Tabellenzeile weglassen –
+  // es wird nur um Einwilligung für Dienste gebeten, die tatsächlich eingesetzt werden.
+  if (!statsConfigured) {
+    delete config.categories.analytics;
+    var prefs = config.language.translations.de.preferencesModal;
+    prefs.sections = prefs.sections.filter(function (s) { return s.linkedCategory !== 'analytics'; });
+    prefs.sections.forEach(function (s) {
+      if (s.cookieTable) s.cookieTable.body = s.cookieTable.body.filter(function (r) { return r.name.indexOf('__ph_') !== 0; });
+    });
+  }
+
+  cc.run(config);
 
   // Stand beim Laden merken (auch „noch keine Entscheidung“), falls onConsent nicht ausgelöst wurde
   if (seenConsent === null) seenConsent = readConsentCookie();

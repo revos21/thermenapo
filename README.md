@@ -172,6 +172,12 @@ Für lokale Redirects (`_redirects`) am besten `netlify dev` nutzen.
 „Alle ablehnen“ (Praxis von DSB/BVwG), nichts vorausgewählt, Widerruf über „Cookie-Einstellungen“ im Footer.
 
 - Konfiguration und Texte: [js/consent.js](js/consent.js). Kategorien: *notwendig*, *Statistik* (PostHog), *Externe Medien* (Google Maps).
+- **Statistik an/aus = allein die Netlify-Variable `POSTHOG_PROJECT_KEY`** (derzeit **nicht gesetzt → aus**).
+  Ohne Schlüssel lädt kein PostHog, das Banner bietet keine Statistik an und die Datenschutzerklärung sagt in
+  Abschnitt 8 „keine Webanalyse“. Mit Schlüssel ist alles aktiv. Der Build behält dafür nur die passenden Textstellen
+  (`<!--statistik:an-->…<!--/statistik:an-->` bzw. `<!--statistik:aus-->…`, [scripts/build.mjs](scripts/build.mjs)).
+  Beim Ein- oder Ausschalten werden alle Besucher automatisch neu gefragt. Texte zur Statistik immer mit diesen
+  Markierungen pflegen; die Rohdateien (`npm start`) zeigen beide Fassungen – zum Ansehen `npm run preview`.
 - **Neuer Dienst oder neue Kategorie → `REVISION` erhöhen** (alle werden neu gefragt) und
   [Datenschutzerklärung](datenschutz/index.html) inkl. Cookie-Tabelle anpassen.
 - [js/analytics.js](js/analytics.js) lädt PostHog erst nach Einwilligung, über den eigenen Proxy `/ingest`
