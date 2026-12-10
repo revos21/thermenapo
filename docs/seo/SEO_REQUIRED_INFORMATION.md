@@ -70,7 +70,6 @@
   - Medikationsmanagement
   - Reiseberatung
   - Hausapotheken-Check
-  - Ausleihe von Milchpumpen/Babywägen
 
 ## 9. Produkt-/Therapieaussagen
 

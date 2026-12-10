@@ -264,8 +264,9 @@ Läuft **jedes Jahr automatisch** (Zeitzone Europe/Vienna), Konfiguration oben i
   immer gemeinsam ändern**.
 - **Bei Änderungen an Öffnungszeiten, Telefon oder Leistungen** gemeinsam anpassen: Seiten-HTML, JSON-LD
   (`openingHoursSpecification`), FAQ, [llms.txt](llms.txt), Footer, Vorschaubild (`assets/images/og/`), Google-Unternehmensprofil.
-- „Fachlich geprüft … Stand“ auf Leistungs-/Produktseiten sowie `lastReviewed`/`dateModified` und `<lastmod>` in der
-  [sitemap.xml](sitemap.xml) bei inhaltlichen Änderungen aktualisieren.
+- `dateModified` (JSON-LD) und `<lastmod>` in der [sitemap.xml](sitemap.xml) bei inhaltlichen Änderungen aktualisieren.
+  Einen Hinweis „Fachlich geprüft von …“ (samt `reviewedBy`) nur einbauen, wenn die genannte Person die Texte
+  tatsächlich prüft und einverstanden ist.
 
 ## Rechtliches
 
